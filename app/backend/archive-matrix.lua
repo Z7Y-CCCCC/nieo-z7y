@@ -15,6 +15,7 @@ end
 local pets=require("./game/seer_pets")
 local moves=require("./game/seer_skills")
 local battle=require("./game/seer_battle")
+local rng=require("game/archive_rng")
 local party=require("./game/archive_party")
 local Reader=require("./utils/binary_reader")
 local Writer=require("./utils/binary_writer")
@@ -44,8 +45,39 @@ local function who(id,level)
     p.id,p.level,p.type,p.name=id, level,base.type or 8,base.defName
     return p
 end
+-- Both PCs settle independently. Never rely on the global random stream,
+-- local dates, table ordering, or similar local activity between turns.
+local function trace(id,noise)
+    local a,b=who(7,100),who(7,100)
+    a.skills={id,10001};b.skills={10006,id}
+    local p=battle.createBattle(1,a,b);p.friendly=true
+    local result={}
+    for turn=1,3 do
+        if p.isOver then break end
+        local x=turn==1 and p.player.skillPP[1]>0 and id or 10001
+        local y=turn==2 and p.enemy.skillPP[2]>0 and id or 10006
+        for _=1,noise do math.random() end
+        local r=rng.with((id*313+turn*104729)%2147483646+1,battle.executeTurn,p,x,y)
+        result[#result+1]={r.turn,r.winner or -1,r.isOver and 1 or 0,r.reason or -1}
+        for _,key in ipairs({'firstAttack','secondAttack'}) do
+            local v=r[key] or {}
+            result[#result+1]={v.userId or -1,v.skillId or 0,v.damage or 0,v.gainHp or 0,v.atkTimes or 0,v.isCrit and 1 or 0}
+        end
+        for _,u in ipairs({p.player,p.enemy}) do
+            valid(u)
+            local row={u.hp,u.maxHp,u.skillPP[1],u.skillPP[2],u.fatigue or 0}
+            for i=1,6 do row[#row+1]=u.battleLv[i] or 0 end
+            for i=0,18 do row[#row+1]=u.status[i] or 0 end
+            result[#result+1]=row
+        end
+    end
+    return json.stringify(result)
+end
 for _,id in ipairs(idx.skills) do
     if skillset[id] then
+        test("duelSync",id,function()
+            assert(trace(id,0)==trace(id,17),"divergent friendly turns")
+        end)
         test("skill",id,function()
             local b=battle.createBattle(99,who(7,100),who(13,100))
             local s={}

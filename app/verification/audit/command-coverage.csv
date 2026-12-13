@@ -9,50 +9,50 @@
 109,SYS_ROLE,未见游戏服专用处理器,仅静态检查,,,登录或注册相关，不据游戏服务注册表断言可用性
 111,FENGHAO_TIME,未见游戏服专用处理器,仅静态检查,,,登录或注册相关，不据游戏服务注册表断言可用性
 1001,LOGIN_IN,有专用处理器，非完成判定,界面有样本,handlers/system_handlers.lua:90,handleLoginIn,新手开场按本地流程初始化，不是原服角色
-1002,SYSTEM_TIME,有专用处理器，非完成判定,界面有样本,handlers/system_handlers.lua:190,handleSystemTime,
+1002,SYSTEM_TIME,有专用处理器，非完成判定,界面有样本,handlers/system_handlers.lua:191,handleSystemTime,
 1003,REQUEST_REGISTER,未见游戏服专用处理器,仅静态检查,,,
-1004,MAP_HOT,有专用处理器，非完成判定,仅静态检查,handlers/system_handlers.lua:200,handleMapHot,
-1005,GET_IMAGE_ADDRES,有专用处理器，非完成判定,仅静态检查,handlers/system_handlers.lua:228,handleGetImageAddress,
+1004,MAP_HOT,有专用处理器，非完成判定,仅静态检查,handlers/system_handlers.lua:201,handleMapHot,
+1005,GET_IMAGE_ADDRES,有专用处理器，非完成判定,仅静态检查,handlers/system_handlers.lua:229,handleGetImageAddress,
 1006,GET_SESSION_KEY,未见游戏服专用处理器,仅静态检查,,,
 1007,READ_COUNT,未见游戏服专用处理器,仅静态检查,,,
 1101,MONEY_CHECK_PSW,未见游戏服专用处理器,仅静态检查,,,
-1102,MONEY_BUY_PRODUCT,本地简化规则,仅静态检查,handlers/system_handlers.lua:239,handleMoneyBuyProduct,无线上支付或真实商品；不计为可用
+1102,MONEY_BUY_PRODUCT,本地简化规则,仅静态检查,handlers/system_handlers.lua:240,handleMoneyBuyProduct,无线上支付或真实商品；不计为可用
 1103,MONEY_CHECK_REMAIN,未见游戏服专用处理器,仅静态检查,,,
-1104,GOLD_BUY_PRODUCT,本地简化规则,仅静态检查,handlers/system_handlers.lua:251,handleGoldBuyProduct,无线上支付或真实商品；不计为可用
+1104,GOLD_BUY_PRODUCT,本地简化规则,仅静态检查,handlers/system_handlers.lua:252,handleGoldBuyProduct,无线上支付或真实商品；不计为可用
 1105,GOLD_CHECK_REMAIN,未见游戏服专用处理器,仅静态检查,,,
-1106,GOLD_ONLINE_CHECK_REMAIN,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/system_handlers.lua:263,handleGoldOnlineCheckRemain,"余额布局修正后，原版背包实测显示 1,200,100 赛尔豆"
+1106,GOLD_ONLINE_CHECK_REMAIN,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/system_handlers.lua:264,handleGoldOnlineCheckRemain,"余额布局修正后，原版背包实测显示 1,200,100 赛尔豆"
 1108,NEWYEAR_REDPACKETS,未见游戏服专用处理器,仅静态检查,,,
 1110,GET_YUANXIAO_GIFT,未见游戏服专用处理器,仅静态检查,,,
 1111,NAMEPLATE_EXC_PET,未见游戏服专用处理器,仅静态检查,,,
 1112,GET_NAMEPLATE,未见游戏服专用处理器,仅静态检查,,,
 2000,ON_MAP_SWITCH,未见游戏服专用处理器,仅静态检查,,,
-2001,ENTER_MAP,有专用处理器，非完成判定,界面有样本,handlers/map_handlers.lua:131,handleEnterMap,
-2002,LEAVE_MAP,有专用处理器，非完成判定,界面有样本,handlers/map_handlers.lua:219,handleLeaveMap,
-2003,LIST_MAP_PLAYER,有专用处理器，非完成判定,界面有样本,handlers/map_handlers.lua:227,handleListMapPlayer,
-2004,MAP_OGRE_LIST,有专用处理器，非完成判定,界面有样本,handlers/map_handlers.lua:249,handleMapOgreList,地图 10 三个独立槽位，已显示小火猴、比比鼠和皮皮
+2001,ENTER_MAP,有专用处理器，非完成判定,界面有样本＋双端联机断言,handlers/map_handlers.lua:132,handleEnterMap,
+2002,LEAVE_MAP,有专用处理器，非完成判定,界面有样本＋双端联机断言,handlers/map_handlers.lua:223,handleLeaveMap,
+2003,LIST_MAP_PLAYER,有专用处理器，非完成判定,界面有样本＋双端联机断言,handlers/map_handlers.lua:232,handleListMapPlayer,
+2004,MAP_OGRE_LIST,有专用处理器，非完成判定,界面有样本,handlers/map_handlers.lua:269,handleMapOgreList,地图 10 三个独立槽位，已显示小火猴、比比鼠和皮皮
 2021,MAP_BOSS,未见游戏服专用处理器,仅静态检查,,,
 2022,SPECIAL_PET_NOTE,通知，不按缺少请求处理器判定,仅静态检查,,,
 2023,OFF_LINE_EXP,未见游戏服专用处理器,仅静态检查,,,
-2051,GET_SIM_USERINFO,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:285,handleGetSimUserInfo,
-2052,GET_MORE_USERINFO,有专用处理器，非完成判定,界面仅入口或空状态,handlers/map_handlers.lua:325,handleGetMoreUserInfo,
+2051,GET_SIM_USERINFO,有专用处理器，非完成判定,仅静态检查＋双端联机断言,handlers/map_handlers.lua:305,handleGetSimUserInfo,
+2052,GET_MORE_USERINFO,有专用处理器，非完成判定,界面仅入口或空状态＋双端联机断言,handlers/map_handlers.lua:345,handleGetMoreUserInfo,
 2053,REQUEST_COUNT,未见游戏服专用处理器,仅静态检查,,,
-2061,CHANG_NICK_NAME,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:352,handleChangeNickName,
+2061,CHANG_NICK_NAME,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:372,handleChangeNickName,
 2062,CHANGE_DOODLE,未见游戏服专用处理器,仅静态检查,,,
-2063,CHANGE_COLOR,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:370,handleChangeColor,
+2063,CHANGE_COLOR,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:390,handleChangeColor,
 2064,GET_REQUEST_AWARD,未见游戏服专用处理器,仅静态检查,,,
 2065,EXCHANGE_NEXYEAR,占位 / 固定或简化响应,仅静态检查,handlers/exchange_handlers.lua:38,handleExchangeNewYear,仅有响应不代表会改变游戏状态或得到奖励
-2101,PEOPLE_WALK,有专用处理器，非完成判定,界面有样本,handlers/map_handlers.lua:390,handlePeopleWalk,
-2102,CHAT,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:430,handleChat,
-2103,DANCE_ACTION,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:501,handleDanceAction,
-2104,AIMAT,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:516,handleAimat,
+2101,PEOPLE_WALK,有专用处理器，非完成判定,界面有样本＋双端联机断言,handlers/map_handlers.lua:410,handlePeopleWalk,
+2102,CHAT,有专用处理器，非完成判定,仅静态检查＋双端联机断言,handlers/map_handlers.lua:451,handleChat,
+2103,DANCE_ACTION,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:522,handleDanceAction,
+2104,AIMAT,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:537,handleAimat,
 2105,HIT_STONE,未见游戏服专用处理器,仅静态检查,,,
 2106,PRIZE_OF_ATRESIASPACE,未见游戏服专用处理器,仅静态检查,,,
 2107,TRANSFORM_USER,未见游戏服专用处理器,仅静态检查,,,
 2108,NOTE_TRANSFORM_USER,通知，不按缺少请求处理器判定,仅静态检查,,,
 2109,ATTACK_BAILUEN,未见游戏服专用处理器,仅静态检查,,,
 2110,GET_TIMEPOKE,未见游戏服专用处理器,仅静态检查,,,
-2111,PEOPLE_TRANSFROM,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:464,handlePeopleTransform,
-2112,ON_OR_OFF_FLYING,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:477,handleOnOrOffFlying,
+2111,PEOPLE_TRANSFROM,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:485,handlePeopleTransform,
+2112,ON_OR_OFF_FLYING,有专用处理器，非完成判定,仅静态检查,handlers/map_handlers.lua:498,handleOnOrOffFlying,
 2113,REMOVE_COINS,未见游戏服专用处理器,仅静态检查,,,
 2148,M_2148,未见游戏服专用处理器,仅静态检查,,,
 2149,M_2149,未见游戏服专用处理器,仅静态检查,,,
@@ -65,16 +65,16 @@
 2157,SEE_ONLINE,本地关系或占位，无在线对端,仅静态检查,handlers/friend_handlers.lua:187,handleSeeOnline,
 2158,REQUEST_OUT,本地关系或占位，无在线对端,仅静态检查,handlers/friend_handlers.lua:245,handleRequestOut,
 2159,REQUEST_ANSWER,本地关系或占位，无在线对端,仅静态检查,handlers/friend_handlers.lua:252,handleRequestAnswer,
-2201,ACCEPT_TASK,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/task_handlers.lua:215,handleAcceptTask,首次回基地原版接取 123 并重启保留，未完成全剧情验证
-2202,COMPLETE_TASK,本地简化规则,后端断言,handlers/task_handlers.lua:246,handleCompleteTask,仅有 5 条任务配置，其他 ID 完成没有相应内容
-2203,GET_TASK_BUF,有专用处理器，非完成判定,后端断言,handlers/task_handlers.lua:286,handleGetTaskBuf,
-2204,ADD_TASK_BUF,有专用处理器，非完成判定,后端断言,handlers/task_handlers.lua:315,handleAddTaskBuf,
+2201,ACCEPT_TASK,有专用处理器，非完成判定,界面有样本＋后端断言＋88 个剧情编号读写断言,handlers/task_handlers.lua:215,handleAcceptTask,首次回基地原版接取 123 并重启保留，未完成全剧情验证
+2202,COMPLETE_TASK,本地简化规则,后端断言＋88 个剧情编号读写断言,handlers/task_handlers.lua:246,handleCompleteTask,仅有 5 条任务配置，其他 ID 完成没有相应内容
+2203,GET_TASK_BUF,有专用处理器，非完成判定,后端断言＋88 个剧情编号读写断言,handlers/task_handlers.lua:286,handleGetTaskBuf,
+2204,ADD_TASK_BUF,有专用处理器，非完成判定,后端断言＋88 个剧情编号读写断言,handlers/task_handlers.lua:315,handleAddTaskBuf,
 2205,DELETE_TASK,未见游戏服专用处理器,仅静态检查,,,
 2206,CHANGE_TASK_STATUES,未见游戏服专用处理器,仅静态检查,,,
 2231,ACCEPT_DAILY_TASK,未见游戏服专用处理器,仅静态检查,,,
 2232,DELETE_DAILY_TASK,未见游戏服专用处理器,仅静态检查,,,
 2233,COMPLETE_DAILY_TASK,未见游戏服专用处理器,仅静态检查,,,
-2234,GET_DAILY_TASK_BUF,占位 / 固定或简化响应,仅静态检查,handlers/task_handlers.lua:346,handleGetDailyTaskBuf,仅有响应不代表会改变游戏状态或得到奖励
+2234,GET_DAILY_TASK_BUF,占位 / 固定或简化响应,后端确认限制,handlers/task_handlers.lua:346,handleGetDailyTaskBuf,仅有响应不代表会改变游戏状态或得到奖励
 2235,ADD_DAILY_TASK_BUF,未见游戏服专用处理器,仅静态检查,,,
 2251,EXCHANGE_ORE,占位 / 固定或简化响应,仅静态检查,handlers/exchange_handlers.lua:28,handleExchangeOre,仅有响应不代表会改变游戏状态或得到奖励
 2301,GET_PET_INFO,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/pet_handlers.lua:198,handleGetPetInfo,
@@ -118,17 +118,17 @@
 2357,TRANSFORM_SOULBEAD,占位 / 固定或简化响应,仅静态检查,handlers/pet_advanced_handlers.lua:472,handleTransformSoulBead,仅有响应不代表会改变游戏状态或得到奖励
 2358,SOULBEAD_TO_PET,占位 / 固定或简化响应,仅静态检查,handlers/pet_advanced_handlers.lua:481,handleSoulBeadToPet,仅有响应不代表会改变游戏状态或得到奖励
 2393,LEIYI_TRAIN_GET_STATUS,占位 / 固定或简化响应,仅静态检查,handlers/special_handlers.lua:206,handleLeiyiTrainGetStatus,仅有响应不代表会改变游戏状态或得到奖励
-2401,INVITE_TO_FIGHT,未见游戏服专用处理器,仅静态检查,,,独立单人环境，无真人对端，邀请链路不完整
-2402,INVITE_FIGHT_CANCEL,未见游戏服专用处理器,仅静态检查,,,取消邀请未打通
-2403,HANDLE_FIGHT_INVITE,未见游戏服专用处理器,仅静态检查,,,接战与双人结算未打通
-2404,READY_TO_FIGHT,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:314,handleReadyToFight,
-2405,USE_SKILL,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:447,handleUseSkill,
-2406,USE_PET_ITEM,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:596,handleUsePetItem,实测初级体力药扣 1、回 2，对方反击后可继续出招获胜；非全部药品
-2407,CHANGE_PET,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:648,handleChangePet,原版实测主动换宠和倒下后接力。小火猴体力归零，100 级雷伊接上原战斗，白光刃获胜；下一场仍跳过倒下者
-2408,FIGHT_NPC_MONSTER,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:756,function,已点中草原游走的比比鼠并进入 4 级战斗；不是活动精灵入口
-2409,CATCH_MONSTER,本地简化规则,界面有样本＋后端断言,handlers/fight_handlers.lua:702,handleCatchMonster,比比鼠、皮皮入包；本地确定捕获，满仓先拒绝不扣胶囊。一次捕捉后任务 90 回调报错
-2410,ESCAPE_FIGHT,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:740,handleEscapeFight,实测皮皮练习战确认逃跑并返回草原
-2411,CHALLENGE_BOSS,本地简化规则,界面有样本＋后端断言,handlers/fight_handlers.lua:774,function,实测模拟室 336 投影 0、1、2 分别为蘑菇怪、雷伊、哈莫雷特。仅本地普通结算，不代表原 SPT 规则和奖励
+2401,INVITE_TO_FIGHT,双人房间适配，非完整原服匹配,仅静态检查＋双端联机断言,game/archive_link.lua,Link.native,仅联机房间的同图好友；原版面板邀请仅适配已知目标格式，建议从 F6 操作
+2402,INVITE_FIGHT_CANCEL,双人房间适配，非完整原服匹配,仅静态检查,game/archive_link.lua,Link.native,联机房间支持取消，非跨服匹配
+2403,HANDLE_FIGHT_INVITE,双人房间适配，非完整原服匹配,仅静态检查,game/archive_link.lua,Link.native,请从 F6 房间明确接战；不由原版 2403 自动替玩家确认
+2404,READY_TO_FIGHT,有专用处理器，非完成判定,界面有样本＋后端断言＋双端联机断言,handlers/fight_handlers.lua:316,handleReadyToFight,
+2405,USE_SKILL,有专用处理器，非完成判定,界面有样本＋后端断言＋双端联机断言,handlers/fight_handlers.lua:449,handleUseSkill,
+2406,USE_PET_ITEM,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:598,handleUsePetItem,实测初级体力药扣 1、回 2，对方反击后可继续出招获胜；非全部药品
+2407,CHANGE_PET,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:650,handleChangePet,原版实测主动换宠和倒下后接力。小火猴体力归零，100 级雷伊接上原战斗，白光刃获胜；下一场仍跳过倒下者
+2408,FIGHT_NPC_MONSTER,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:768,function,已点中草原游走的比比鼠并进入 4 级战斗；不是活动精灵入口
+2409,CATCH_MONSTER,本地简化规则,界面有样本＋后端断言,handlers/fight_handlers.lua:704,handleCatchMonster,比比鼠、皮皮入包；本地确定捕获，满仓先拒绝不扣胶囊。一次捕捉后任务 90 回调报错
+2410,ESCAPE_FIGHT,有专用处理器，非完成判定,界面有样本＋后端断言＋双端联机断言,handlers/fight_handlers.lua:742,handleEscapeFight,实测皮皮练习战确认逃跑并返回草原
+2411,CHALLENGE_BOSS,本地简化规则,界面有样本＋后端断言,handlers/fight_handlers.lua:786,function,实测模拟室 336 投影 0、1、2 分别为蘑菇怪、雷伊、哈莫雷特。仅本地普通结算，不代表原 SPT 规则和奖励
 2412,ATTACK_BOSS,未见游戏服专用处理器,仅静态检查,,,
 2413,PET_KING_JOIN,未见游戏服专用处理器,仅静态检查,,,
 2414,CHOICE_FIGHT_LEVEL,占位 / 固定或简化响应,仅静态检查,handlers/arena_handlers.lua:10,handleChoiceFightLevel,仅有响应不代表会改变游戏状态或得到奖励
@@ -149,18 +149,18 @@
 2429,FRESH_START_FIGHT_LEVEL,占位 / 固定或简化响应,仅静态检查,handlers/arena_handlers.lua:136,handleFreshStartFightLevel,仅有响应不代表会改变游戏状态或得到奖励
 2430,FRESH_LEAVE_FIGHT_LEVEL,占位 / 固定或简化响应,仅静态检查,handlers/arena_handlers.lua:145,handleFreshLeaveFightLevel,仅有响应不代表会改变游戏状态或得到奖励
 2431,START_PET_WAR,未见游戏服专用处理器,仅静态检查,,,
-2441,LOAD_PERCENT,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:439,onProgress,
-2442,ML_FIG_BOSS,占位 / 固定或简化响应,仅静态检查,handlers/game_handlers.lua:55,handleMLFigBoss,仅有响应不代表会改变游戏状态或得到奖励
-2444,ML_STATE_BOSS,占位 / 固定或简化响应,仅静态检查,handlers/game_handlers.lua:64,handleMLStateBoss,仅有响应不代表会改变游戏状态或得到奖励
-2445,ML_STEP_POS,占位 / 固定或简化响应,仅静态检查,handlers/game_handlers.lua:73,handleMLStepPos,仅有响应不代表会改变游戏状态或得到奖励
-2446,ML_GET_PRIZE,占位 / 固定或简化响应,仅静态检查,handlers/game_handlers.lua:82,handleMLGetPrize,仅有响应不代表会改变游戏状态或得到奖励
+2441,LOAD_PERCENT,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/fight_handlers.lua:441,onProgress,
+2442,ML_FIG_BOSS,占位 / 固定或简化响应,后端确认限制,handlers/game_handlers.lua:55,handleMLFigBoss,仅有响应不代表会改变游戏状态或得到奖励
+2444,ML_STATE_BOSS,占位 / 固定或简化响应,后端确认限制,handlers/game_handlers.lua:64,handleMLStateBoss,仅有响应不代表会改变游戏状态或得到奖励
+2445,ML_STEP_POS,占位 / 固定或简化响应,后端确认限制,handlers/game_handlers.lua:73,handleMLStepPos,仅有响应不代表会改变游戏状态或得到奖励
+2446,ML_GET_PRIZE,占位 / 固定或简化响应,后端确认限制,handlers/game_handlers.lua:82,handleMLGetPrize,仅有响应不代表会改变游戏状态或得到奖励
 2481,TEAM_PK_PET_FIGHT,占位 / 固定或简化响应,仅静态检查,handlers/teampk_handlers.lua:238,handleTeamPKPetFight,仅有响应不代表会改变游戏状态或得到奖励
 2501,NOTE_INVITE_TO_FIGHT,通知，不按缺少请求处理器判定,仅静态检查,,,
 2502,NOTE_HANDLE_FIGHT_INVITE,通知，不按缺少请求处理器判定,仅静态检查,,,
-2503,NOTE_READY_TO_FIGHT,通知，不按缺少请求处理器判定,界面有样本,handlers/fight_handlers.lua,,
-2504,NOTE_START_FIGHT,通知，不按缺少请求处理器判定,界面有样本,handlers/fight_handlers.lua,,
-2505,NOTE_USE_SKILL,通知，不按缺少请求处理器判定,界面有样本,handlers/fight_handlers.lua,,多回合已见双方招式与胜负；旧布局曾出现 #2030 或异常回血，详见验收表
-2506,FIGHT_OVER,通知，不按缺少请求处理器判定,界面有样本,handlers/fight_handlers.lua,,
+2503,NOTE_READY_TO_FIGHT,通知，不按缺少请求处理器判定,界面有样本＋双端联机断言,handlers/fight_handlers.lua,,
+2504,NOTE_START_FIGHT,通知，不按缺少请求处理器判定,界面有样本＋双端联机断言,handlers/fight_handlers.lua,,
+2505,NOTE_USE_SKILL,通知，不按缺少请求处理器判定,界面有样本＋双端联机断言,handlers/fight_handlers.lua,,多回合已见双方招式与胜负；旧布局曾出现 #2030 或异常回血，详见验收表
+2506,FIGHT_OVER,通知，不按缺少请求处理器判定,界面有样本＋双端联机断言,handlers/fight_handlers.lua,,
 2507,NOTE_UPDATE_SKILL,通知，不按缺少请求处理器判定,仅静态检查,,,
 2508,NOTE_UPDATE_PROP,通知，不按缺少请求处理器判定,界面有样本,handlers/fight_handlers.lua,,单只参战精灵经验通知
 2509,PET_WAR_EXP_NOTICE,通知，不按缺少请求处理器判定,仅静态检查,,,
@@ -313,17 +313,17 @@
 9025,GET_DIAMOND,有专用处理器，非完成判定,仅静态检查,handlers/nono_handlers.lua:331,handleGetDiamond,
 9026,NONO_ADD_EXP,有专用处理器，非完成判定,仅静态检查,handlers/nono_handlers.lua:340,handleNonoAddExp,
 9027,NONO_IS_INFO,有专用处理器，非完成判定,仅静态检查,handlers/nono_handlers.lua:347,handleNonoIsInfo,
-9297,LOCAL_DAILY_CLAIM,本地简化规则,界面有样本＋后端断言,handlers/task_handlers.lua:407,function,实测连签两次只加一次经验池 +1000；非旧服活动
-9298,LOCAL_DAILY_CALENDAR,本地简化规则,界面有样本＋后端断言,handlers/task_handlers.lua:408,function,后端保存月度位图；原版日历显示和整月奖品未打通
+9297,LOCAL_DAILY_CLAIM,本地简化规则,界面有样本＋后端断言＋732 天跨月跨年断言,handlers/task_handlers.lua:407,function,实测连签两次只加一次经验池 +1000；非旧服活动
+9298,LOCAL_DAILY_CALENDAR,本地简化规则,界面有样本＋后端断言＋732 天跨月跨年断言,handlers/task_handlers.lua:408,function,后端保存月度位图；原版日历显示和整月奖品未打通
 10001,ROOM_LOGIN,本地简化规则,仅静态检查,handlers/room_handlers.lua:20,handleRoomLogin,房间编号固定；已能回到个人基地，不代表可以互访
-10002,GET_ROOM_ADDRES,有专用处理器，非完成判定,仅静态检查,handlers/room_handlers.lua:161,handleGetRoomAddress,
-10003,LEAVE_ROOM,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:202,handleLeaveRoom,原版实测从个人基地打开星图前往火山星并可移动
-10004,BUY_FITMENT,本地简化规则,后端断言,handlers/room_handlers.lua:231,handleBuyFitment,本地简化家具价 100
-10005,BETRAY_FITMENT,本地简化规则,后端断言,handlers/room_handlers.lua:278,handleBetrayFitment,本地简化家具回收价 50
-10006,FITMENT_USERING,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:324,handleFitmentUsering,已见个人基地、分子转化仪和恢复仓，不代表家具功能都可用
-10007,FITMENT_ALL,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:355,handleFitmentAll,返回个人家具库存，排除药品和衣物
-10008,SET_FITMENT,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:405,handleSetFitment,实测保存摆放，校验库存和完整性后整批更新
-10009,ADD_ENERGY,占位 / 固定或简化响应,仅静态检查,handlers/room_handlers.lua:492,handleAddEnergy,仅有响应不代表会改变游戏状态或得到奖励
+10002,GET_ROOM_ADDRES,有专用处理器，非完成判定,仅静态检查,handlers/room_handlers.lua:162,handleGetRoomAddress,
+10003,LEAVE_ROOM,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:203,handleLeaveRoom,原版实测从个人基地打开星图前往火山星并可移动
+10004,BUY_FITMENT,本地简化规则,后端断言,handlers/room_handlers.lua:232,handleBuyFitment,本地简化家具价 100
+10005,BETRAY_FITMENT,本地简化规则,后端断言,handlers/room_handlers.lua:279,handleBetrayFitment,本地简化家具回收价 50
+10006,FITMENT_USERING,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:325,handleFitmentUsering,已见个人基地、分子转化仪和恢复仓，不代表家具功能都可用
+10007,FITMENT_ALL,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:356,handleFitmentAll,返回个人家具库存，排除药品和衣物
+10008,SET_FITMENT,有专用处理器，非完成判定,界面有样本＋后端断言,handlers/room_handlers.lua:406,handleSetFitment,实测保存摆放，校验库存和完整性后整批更新
+10009,ADD_ENERGY,占位 / 固定或简化响应,仅静态检查,handlers/room_handlers.lua:493,handleAddEnergy,仅有响应不代表会改变游戏状态或得到奖励
 30000,TEST,未见游戏服专用处理器,仅静态检查,,,
 50001,XIN_SETSKIN,未见游戏服专用处理器,仅静态检查,,,
 50003,GET_ONE_PET_SKIN_INFO,未见游戏服专用处理器,仅静态检查,,,

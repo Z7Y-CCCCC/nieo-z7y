@@ -1,0 +1,18 @@
+{
+  "mapFiles": 979,
+  "indexedMaps": 942,
+  "pairedRoutes": 941,
+  "steps": [
+    "leave",
+    "enter",
+    "list 2",
+    "walk",
+    "chat"
+  ],
+  "isolated": [
+    "tutorial",
+    "private base"
+  ],
+  "originalUI": false,
+  "elapsedSeconds": 18.67
+}

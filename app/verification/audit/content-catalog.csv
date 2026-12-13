@@ -101,7 +101,7 @@ resource/skeleton/300001.swf"
 resource/newNpc/oneSide/20.swf"
 首领与对战,学习力训练 · 初级攻击,部分实测,机械室卫兵 → 我想探索新的地图 → 精灵训练室 → 初级 → 训练攻击学习力。到达 488，点中间的训练台进入战斗。实测胜利后经验 +20、赛尔豆 +50，小火猴升至 9 级。挑战号 2 仍使用本地通用对手布布草，未验证原训练对手和攻击学习力结算。,,,2,"resource/map/488.swf
 resource/map/8.swf"
-首领与对战,真人联机与邀请对战,未打通,当前启动器为单人隔离实例。未打通两名玩家互见、邀请、同步回合与结算；不能用人机战替代。,,,1,module/com/robot/module/app/FightWait.swf
+首领与对战,好友房间 · 真人联机与邀请对战,部分实测,两边用 z7y 1.1.0，进入飞船（1）按 F6，房主建房，朋友贴码。可同图移动、中文聊天、邀请首发 1 对 1。原客户端双开已验证进战、双方独立选招、胜负与回图。异地两条外网未实测。并非旧服匹配、战队或组队首领，不发奖励。,,,1,module/com/robot/module/app/FightWait.swf
 首领与对战,精灵王、竞技与排行,未打通,有入口与排行资源，竞技处理仅为简化响应，未验证匹配、积分和奖励。,,,4,"module/com/robot/module/app/FightExchangePanel.swf
 module/com/robot/module/app/PetKingChoosePanel.swf
 module/com/robot/module/app/TopWarRanking.swf

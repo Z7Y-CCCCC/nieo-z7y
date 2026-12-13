@@ -90,7 +90,7 @@ function SeerSkills.injectOfficialSkills()
     SeerSkillEffects.load()
     
     -- 遍历所有技能，链接效果数据
-    local linkedCount = 0
+    local linkedCount,missingCount = 0,0
     for id, skill in pairs(SeerSkills.skills) do
         if skill.sideEffect and skill.sideEffect > 0 then
             -- 获取效果定义
@@ -99,6 +99,8 @@ function SeerSkills.injectOfficialSkills()
                 -- 将效果数据链接到技能
                 skill.effectData = effectData
                 linkedCount = linkedCount + 1
+            elseif os.getenv("NIEO_SEALED_ORIGINAL")=="1" then
+                missingCount=missingCount+1
             else
                 print(string.format("\27[33m[SeerSkills] 警告: 技能 %s (ID:%d) 的效果 ID:%d 未找到\27[0m", 
                     skill.name, skill.id, skill.sideEffect))
@@ -106,6 +108,7 @@ function SeerSkills.injectOfficialSkills()
         end
     end
     
+    if missingCount>0 then print("[SeerSkills] No matching effect definitions: "..missingCount) end
     print(string.format("\27[32m[SeerSkills] 链接了 %d 个技能效果\27[0m", linkedCount))
 end
 

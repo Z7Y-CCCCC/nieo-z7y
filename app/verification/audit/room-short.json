@@ -1,0 +1,20 @@
+{
+  "mode": "short",
+  "separateBrowsers": 2,
+  "separateBackends": 2,
+  "maps": [
+    1,
+    10
+  ],
+  "chat": true,
+  "bidirectionalWalk": true,
+  "rounds": 6,
+  "sameResult": true,
+  "leave": true,
+  "widths": [
+    340,
+    390,
+    1250
+  ],
+  "errors": 0
+}

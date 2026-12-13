@@ -19,7 +19,7 @@ def run():
     if p.returncode:
         raise SystemExit((p.stdout + p.stderr).decode("utf8", "replace")[-1300:])
     result = json.loads(p.stdout.splitlines()[-1].decode("utf8"))
-    expected = {"skill": len(set(manifest["skills"]))}
+    expected = {key: len(set(manifest["skills"])) for key in ("skill", "duelSync")}
     expected.update({"species"+str(n): len(set(manifest["pets"])) for n in (1, 50, 100)})
     actual = result["stats"]
     error = set(actual) != set(expected)

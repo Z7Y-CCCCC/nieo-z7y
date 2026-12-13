@@ -6,9 +6,15 @@ app=$(realpath "$(dirname "$0")/../backend")
 [[ $(id -u) == 0 && -f $app/archive-selftest.lua && -f $root/game-dsplLm/kit/luvit-app.zip ]]
 mounts=()
 main=archive-selftest.lua
-if [[ ${1:-} == --matrix ]]; then
+if [[ ${1:-} == --content ]]; then
+    main=content-fixture.lua
+    mounts+=(--ro-bind "$app/../gm/content.json" /state/content.json --ro-bind "$app/../verification/content-fixture.lua" /state/content-fixture.lua)
+elif [[ ${1:-} == --matrix ]]; then
     main=archive-matrix.lua
     mounts+=(--ro-bind "$app/../gm/assets.json" /state/catalogue.json --ro-bind "$app/archive-matrix.lua" /state/archive-matrix.lua)
+elif [[ ${1:-} == --friend && ${2:-} =~ ^[12]$ ]]; then
+    main=room-fixture.lua
+    mounts+=(--setenv NIEO_FRIENDS 1 --setenv Z7Y_SIDE "$2" --ro-bind "$app/../verification/room-fixture.lua" /state/room-fixture.lua)
 elif (( $# != 0 )); then exit 2; fi
 for part in config core data game handlers utils; do mounts+=(--ro-bind "$app/$part" "/state/$part"); done
 exec setpriv --reuid=65534 --regid=65534 --clear-groups --bounding-set=-all --no-new-privs \

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'data'
 REPO='Z7Y-CCCCC/nieo-z7y'
-TAG='v1.0.0'
+TAG='v1.1.0'
 def require(ok,text):
     if not ok:raise ValueError(text)
 def safe(p):

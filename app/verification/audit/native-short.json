@@ -1,0 +1,22 @@
+{
+  "mode": "short",
+  "nativeClients": 2,
+  "temporaryRoles": 2,
+  "independentBrowsers": 2,
+  "independentBackends": 2,
+  "sameComputer": true,
+  "externalWAN": false,
+  "walk": true,
+  "chatBothWays": true,
+  "nativeSkillClick": true,
+  "roomSkillClick": true,
+  "turns": 5,
+  "matchedRoundHP": true,
+  "results": [
+    "切磋胜利",
+    "切磋落败"
+  ],
+  "returnedToMap": true,
+  "disconnected": true,
+  "errors": 0
+}

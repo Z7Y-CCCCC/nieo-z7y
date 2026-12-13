@@ -1,6 +1,6 @@
 """Make an allowlisted distribution without players, previous probes, logs or QA credentials."""
 from pathlib import Path
-import sys, json, re, shutil, os, hashlib, argparse
+import sys, json, re, shutil, os, hashlib, argparse, runpy
 ROOT=Path(__file__).resolve().parents[1]
 NATIVE=ROOT/'native-check/no-reboot'
 PY=Path(sys.base_prefix)
@@ -10,6 +10,18 @@ def copy(src,target):
     if target.exists() and target.read_bytes()==src.read_bytes():return
     shutil.copyfile(src,target)
 def source():
+    for name in ('index.html','room.js','room.css','room.py','peerjs.min.js','peerjs-LICENSE.txt',
+                 'service.js','room-server.py','启动房间服.cmd','房间服说明.txt'):
+        yield ROOT/'friends'/name
+    for name in ('room-fixture.lua','check-room.py','room-qa.py','check-room-ui.cjs','sweep-archive.py','bench-launch.py',
+                 'check-service.py','check-world.py','native-room-qa.py','room-layout.py','check-gm-ui.cjs','gm-qa.py',
+                 'content-fixture.lua','check-content.py'):
+        yield ROOT/'verification'/name
+    for name in ('z7y-content-check.csv','z7y-minigames.csv','z7y-asset-check.json','z7y-duel.json','room-manual.json','room-short.json',
+                 'room-server.json','room-service-behavior.json','native-server.json','native-short.json','world-routes.csv',
+                 'world-summary.json','catalog-ui.json','startup-release110.json','story-summary.json','story-check.csv'):
+        p=ROOT/'verification/audit'/name
+        if p.is_file():yield p
     for name in ['config','core','data','game','handlers','servers','utils']:
         for p in sorted((ROOT/'backend'/name).rglob('*')):
             if p.suffix in ('.xml','.lua') and p.is_file():yield p
@@ -23,10 +35,11 @@ def source():
         p=index.parent/name
         assert hashlib.sha256(p.read_bytes()).hexdigest()==h
         yield p
-    for n in ('archive-lab.sh','wine-probe.sh','lab-save-io.py','lab-viewer-bridge.py','lab-viewer.py','local-saves.py','start-local-game.py'):
+    for n in ('archive-lab.sh','wine-probe.sh','lab-save-io.py','lab-viewer-bridge.py','lab-viewer.py','local-saves.py','start-local-game.py','server-bundle.py'):
         yield NATIVE/n
     yield ROOT/'native-check/resource_host.py'
-    for n in ('provision.py','verify-restore.py','launcher.py','desktop.py','python.cmd','z7y.ico','stage.py','user-guide.py','assemble.py','export-environment.py','private-release.py','fallback.py','restore-release.py'):
+    yield ROOT/'packaging/player-notes.txt'
+    for n in ('provision.py','verify-restore.py','verify-delivery.py','launcher.py','desktop.py','python.cmd','z7y.ico','stage.py','user-guide.py','assemble.py','export-environment.py','private-release.py','fallback.py','restore-release.py','check-guide.cjs','preview-desktop.py','room-package.py','feature-report.py'):
         p=ROOT/'packaging'/n
         if p.is_file():yield p
     for n in ('audit/archive-regression.txt','audit/command-coverage.csv','audit/command-summary.json','audit/content-catalog.csv','audit/preview-availability.csv','audit/preview-index.csv','audit/preview-report.json','audit/battle-matrix.json','audit/map-catalog.csv','audit/honor-rewards.csv','check-archive.sh','check-battle-matrix.py','check-viewer-input.py','command-audit.py','check-gm-model.py'):
@@ -34,10 +47,21 @@ def source():
         if p.is_file():yield p
     yield ROOT/'UPSTREAM-README.md'
 def stage_app(out):
-    for p in source():
+    chosen=list(source())
+    for p in chosen:
         target=out/'app'/p.relative_to(ROOT)
         copy(p,target)
-    for n in ('gm-picture-dex','gm-picture-wall','gm-picture-album','gm-picture-dive','z7y-launcher'):
+    bundle,identity=runpy.run_path(str(NATIVE/'server-bundle.py'))['build'](out/'app/backend')
+    (out/'app/backend/startup.z7y').write_bytes(bundle)
+    script=out/'app/native-check/no-reboot/archive-lab.sh'
+    patched,n=re.subn(r'^server_digest=(?:source|[0-9a-f]{64})$', 'server_digest='+identity,
+                      script.read_text(encoding='utf8'),flags=re.M)
+    assert n==1
+    script.write_text(patched,encoding='utf8',newline='\n')
+    print('[ok] deterministic read-only server bundle',len(bundle),'bytes',identity)
+    for n in ('启动房间服.cmd','房间服说明.txt'):
+        (out/'app/friends'/n).write_text((ROOT/'friends'/n).read_text(encoding='utf-8-sig'),encoding='utf8' if n.endswith('.cmd') else 'utf-8-sig',newline='\r\n')
+    for n in ('gm-picture-dex','gm-picture-wall','gm-picture-album','gm-picture-dive','z7y-launcher','room-turn','room-lobby'):
         p=ROOT/'verification/audit'/(n+'.png')
         copy(p if p.is_file() else ROOT.parent/'guide'/(n+'.png'),out/'guide'/(n+'.png'))
     picture=ROOT/'verification/audit/spt-boss-list.png'
@@ -61,7 +85,11 @@ def stage_app(out):
     for k in ('client','engine'):
         p=out/'data'/(k+'.json')
         assert p.is_file()
-    print('[ok] source files:',sum(1 for x in source()))
+    # Reject stale or stray files left in a reused staging directory.
+    expected={p.relative_to(ROOT) for p in chosen}|{Path('Start-Local-Game.cmd'),Path('backend/startup.z7y'),Path('packaging/galaxy.png')}
+    found={p.relative_to(out/'app') for p in (out/'app').rglob('*') if p.is_file()}
+    assert found==expected,('Unexpected or missing app entries',sorted(map(str,found^expected))[:6])
+    print('[ok] source files:',len(chosen))
 def stage_python(out):
     assert sys.version_info[:2]==(3,11) and os.name=='nt'
     target=out/'runtime'

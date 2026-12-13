@@ -1,0 +1,23 @@
+{
+  "mode": "server",
+  "separateBrowsers": 2,
+  "separateBackends": 2,
+  "maps": [
+    1,
+    10
+  ],
+  "chat": true,
+  "bidirectionalWalk": true,
+  "rounds": 5,
+  "sameResult": true,
+  "leave": true,
+  "widths": [
+    340,
+    390,
+    1250
+  ],
+  "errors": 0,
+  "transport": "loopback HTTP",
+  "newRoom": true,
+  "reverseDecline": true
+}

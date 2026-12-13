@@ -12,6 +12,7 @@ local GameConfig = require('config/game_config')
 local InitialPlayer = GameConfig.InitialPlayer or {}
 
 local MapHandlers = {}
+local Link=require('game/archive_link')
 
 -- ==================== 协议构建 Helper ====================
 
@@ -162,6 +163,7 @@ local function handleEnterMap(ctx, travel)
     
     -- 更新在线追踪
     OnlineTracker.updatePlayerMap(ctx.userId, mapId, mapType)
+    if ctx.clientData then OnlineTracker.setClientData(ctx.userId,ctx.clientData) end
     
     print(string.format("\27[36m[Handler] ENTER_MAP: type=%d, id=%d, pos=(%d,%d)\27[0m", mapType, mapId, x, y))
     
@@ -176,6 +178,8 @@ local function handleEnterMap(ctx, travel)
     listWriter:writeBytes(body)
     ctx.sendResponse(buildResponse(2003, ctx.userId, 0, listWriter:toString()))
     
+    Link.enter(ctx,user,mapId)
+
     -- 家园地图特殊逻辑
     if mapId > 10000 or mapId == ctx.userId then
         local isFollowing = false
@@ -217,6 +221,7 @@ end
 
 -- CMD 2002: LEAVE_MAP (离开地图)
 local function handleLeaveMap(ctx)
+    Link.leave()
     local writer = BinaryWriter.new()
     writer:writeUInt32BE(ctx.userId)
     ctx.sendResponse(buildResponse(2002, ctx.userId, 0, writer:toString()))
@@ -226,10 +231,24 @@ end
 -- CMD 2003: LIST_MAP_PLAYER (地图玩家列表)
 local function handleListMapPlayer(ctx)
     local currentMapId = OnlineTracker.getPlayerMap(ctx.userId)
+    -- This client goes directly from LOGIN_IN to LIST_MAP_PLAYER on the
+    -- first ship visit; it need not send an ENTER_MAP until the first trip.
+    if Link.enabled and currentMapId==0 then
+        local u=ctx.getOrCreateUser(ctx.userId)
+        local id=tonumber(u.lastMapId or u.mapID or u.mapId) or 1
+        if id==0 then id=1 end
+        OnlineTracker.updatePlayerMap(ctx.userId,id,u.mapType or 0)
+        if ctx.clientData then OnlineTracker.setClientData(ctx.userId,ctx.clientData) end
+        Link.enter(ctx,u,id);currentMapId=id
+    elseif Link.enabled and not Link.ctx and currentMapId>0 then
+        local u=ctx.getOrCreateUser(ctx.userId)
+        if ctx.clientData then OnlineTracker.setClientData(ctx.userId,ctx.clientData) end
+        Link.enter(ctx,u,currentMapId)
+    end
     local playersInMap = OnlineTracker.getPlayersInMap(currentMapId)
     
     local writer = BinaryWriter.new()
-    writer:writeUInt32BE(#playersInMap)
+    writer:writeUInt32BE(#playersInMap+(Link.onMap() and 1 or 0))
     
     for _, pid in ipairs(playersInMap) do
         local pUser = ctx.getOrCreateUser(pid)
@@ -237,6 +256,7 @@ local function handleListMapPlayer(ctx)
         writer:writeBytes(pInfo)
     end
     
+    Link.extra(writer)
     ctx.sendResponse(buildResponse(2003, ctx.userId, 0, writer:toString()))
     print(string.format("\27[32m[Handler] → LIST_MAP_PLAYER (%d players in map %d)\27[0m", #playersInMap, currentMapId))
     if os.getenv("NIEO_SEALED_ORIGINAL") == "1" then
@@ -287,7 +307,7 @@ local function handleGetSimUserInfo(ctx)
     local targetId = ctx.userId
     if reader:getRemaining() ~= "" then targetId = reader:readUInt32BE() end
     
-    local user = ctx.getOrCreateUser(targetId)
+    local user = Link.profile(targetId) or ctx.getOrCreateUser(targetId)
     local writer = BinaryWriter.new()
     
     local nickname = user.nick or user.nickname or ("Seer" .. targetId)
@@ -327,7 +347,7 @@ local function handleGetMoreUserInfo(ctx)
     local targetId = ctx.userId
     if reader:getRemaining() ~= "" then targetId = reader:readUInt32BE() end
     
-    local user = ctx.getOrCreateUser(targetId)
+    local user = Link.profile(targetId) or ctx.getOrCreateUser(targetId)
     local writer = BinaryWriter.new()
     
     writer:writeUInt32BE(targetId)
@@ -400,6 +420,7 @@ local function handlePeopleWalk(ctx)
     user.x = x
     user.y = y
     OnlineTracker.updateActivity(ctx.userId)
+    Link.walk(x,y)
     
     -- Construct Response
     local writer = BinaryWriter.new()
@@ -456,7 +477,7 @@ local function handleChat(ctx)
         ctx.sendResponse(resp)
     end
     
-    print(string.format("\27[32m[Handler] CHAT: %s\27[0m", msg))
+    Link.chat(msg,false)
     return true
 end
 
@@ -545,6 +566,7 @@ function MapHandlers.register(Handlers)
     Handlers.register(2063, handleChangeColor)
     Handlers.register(2101, handlePeopleWalk)
     Handlers.register(2102, handleChat)
+    Link.start(buildPeopleInfo)
     Handlers.register(2103, handleDanceAction)
     Handlers.register(2104, handleAimat)
     Handlers.register(2111, handlePeopleTransform)

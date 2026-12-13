@@ -138,10 +138,12 @@ def prepare(stage,docs):
     require(shutil.disk_usage(stage).free>sum(o['uncompressed'] for o in docs)+2*1024**3,'space')
     for doc in docs:unpack(doc,stage)
     require(installed(stage),'damaged')
-    (stage/'z7y.version').write_text('1.0.0\n',encoding='ascii')
+    (stage/'z7y.version').write_text('1.1.0\n',encoding='ascii')
     stage.chmod(0o711)
 def provision(op):
     host()
+    if op=='installed':
+        output('READY' if installed(BASE) else 'NEW_INSTALL');return
     if op=='status':
         if installed(BASE):output('READY');return
         for k in MANIFESTS:catalog(k)

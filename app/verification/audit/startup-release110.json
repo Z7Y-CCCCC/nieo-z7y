@@ -1,0 +1,190 @@
+{
+  "v1.0.0": {
+    "first": 85.318,
+    "repeatMedian": 10.878,
+    "runs": [
+      {
+        "profile": 11.906,
+        "sandbox": 12.781,
+        "worker": 13.979,
+        "services": 40.131,
+        "audio": 40.424,
+        "wine": 41.422,
+        "frame": 43.008,
+        "resources": 83.047,
+        "picture": 85.318
+      },
+      {
+        "profile": 0.437,
+        "sandbox": 0.967,
+        "worker": 1.179,
+        "services": 3.152,
+        "audio": 3.254,
+        "wine": 3.548,
+        "frame": 3.684,
+        "resources": 8.252,
+        "picture": 9.086
+      },
+      {
+        "profile": 0.34,
+        "sandbox": 0.897,
+        "worker": 1.441,
+        "services": 4.557,
+        "audio": 4.651,
+        "wine": 4.969,
+        "frame": 5.105,
+        "resources": 9.488,
+        "picture": 10.6
+      },
+      {
+        "profile": 0.382,
+        "sandbox": 0.94,
+        "worker": 1.386,
+        "services": 3.942,
+        "audio": 4.039,
+        "wine": 4.286,
+        "frame": 4.377,
+        "resources": 9.002,
+        "picture": 9.89
+      },
+      {
+        "profile": 0.415,
+        "sandbox": 1.095,
+        "worker": 1.469,
+        "services": 4.012,
+        "audio": 4.106,
+        "wine": 4.349,
+        "frame": 4.53,
+        "resources": 9.791,
+        "picture": 11.156
+      },
+      {
+        "profile": 0.945,
+        "sandbox": 2.436,
+        "worker": 3.013,
+        "services": 6.023,
+        "audio": 6.119,
+        "wine": 6.387,
+        "frame": 6.524,
+        "resources": 12.363,
+        "picture": 14.349
+      },
+      {
+        "profile": 0.864,
+        "sandbox": 2.468,
+        "worker": 3.057,
+        "services": 6.863,
+        "audio": 7.04,
+        "wine": 7.32,
+        "frame": 7.457,
+        "resources": 12.33,
+        "picture": 14.035
+      }
+    ]
+  },
+  "v1.1.0": {
+    "first": 30.841,
+    "repeatMedian": 10.16,
+    "runs": [
+      {
+        "profile": 0.687,
+        "sandbox": 3.316,
+        "worker": 3.935,
+        "audio": 4.113,
+        "bootstrap": 4.75,
+        "link": 6.353,
+        "duplex": 6.586,
+        "services": 6.676,
+        "wine": 6.676,
+        "frame": 28.351,
+        "resources": 28.78,
+        "picture": 30.841
+      },
+      {
+        "profile": 0.92,
+        "sandbox": 2.936,
+        "worker": 4.046,
+        "audio": 4.162,
+        "bootstrap": 4.951,
+        "link": 5.939,
+        "duplex": 6.131,
+        "services": 6.179,
+        "wine": 6.179,
+        "frame": 9.595,
+        "resources": 9.595,
+        "picture": 10.619
+      },
+      {
+        "profile": 1.045,
+        "sandbox": 2.004,
+        "worker": 2.432,
+        "audio": 2.53,
+        "bootstrap": 3.033,
+        "link": 4.846,
+        "duplex": 4.902,
+        "services": 4.944,
+        "wine": 4.944,
+        "frame": 8.003,
+        "resources": 8.094,
+        "picture": 9.534
+      },
+      {
+        "profile": 0.394,
+        "sandbox": 1.145,
+        "worker": 1.505,
+        "audio": 1.618,
+        "bootstrap": 2.157,
+        "link": 3.692,
+        "duplex": 3.752,
+        "services": 3.804,
+        "wine": 3.804,
+        "frame": 6.938,
+        "resources": 6.938,
+        "picture": 7.743
+      },
+      {
+        "profile": 0.94,
+        "sandbox": 2.004,
+        "worker": 2.322,
+        "audio": 2.469,
+        "bootstrap": 3.017,
+        "link": 4.097,
+        "duplex": 4.142,
+        "services": 4.203,
+        "wine": 4.203,
+        "frame": 7.961,
+        "resources": 8.189,
+        "picture": 9.701
+      },
+      {
+        "profile": 0.594,
+        "sandbox": 1.727,
+        "worker": 2.198,
+        "audio": 2.362,
+        "bootstrap": 3.067,
+        "link": 4.526,
+        "duplex": 4.695,
+        "services": 4.76,
+        "wine": 4.76,
+        "frame": 8.949,
+        "resources": 9.276,
+        "picture": 11.485
+      },
+      {
+        "profile": 0.631,
+        "sandbox": 1.62,
+        "worker": 2.086,
+        "audio": 2.242,
+        "bootstrap": 2.995,
+        "link": 3.814,
+        "duplex": 4.062,
+        "services": 4.096,
+        "wine": 4.096,
+        "frame": 8.934,
+        "resources": 9.124,
+        "picture": 11.95
+      }
+    ]
+  },
+  "scope": "两份隔离临时环境交替启动。计时从 Ubuntu 内执行启动脚本到原版首个非空彩色画面；不含 Windows、WSL 唤醒、解压、登录或建角。新版本双向联机接口启用。"
+}

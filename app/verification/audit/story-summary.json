@@ -1,0 +1,53 @@
+{
+  "calendarDays": 732,
+  "starterChoices": 3,
+  "calls": 3203,
+  "limited": [
+    {
+      "bytes": 4,
+      "cmd": 5001
+    },
+    {
+      "bytes": 4,
+      "cmd": 5002
+    },
+    {
+      "bytes": 0,
+      "cmd": 5003
+    },
+    {
+      "bytes": 8,
+      "cmd": 5052
+    },
+    {
+      "bytes": 4,
+      "cmd": 3201
+    },
+    {
+      "bytes": 4,
+      "cmd": 2442
+    },
+    {
+      "bytes": 4,
+      "cmd": 2444
+    },
+    {
+      "bytes": 4,
+      "cmd": 2445
+    },
+    {
+      "bytes": 4,
+      "cmd": 2446
+    },
+    {
+      "bytes": 8,
+      "cmd": 2234
+    }
+  ],
+  "configured": 5,
+  "generic": 83,
+  "numberedTasks": 88,
+  "seconds": 6.97,
+  "originalUI": false,
+  "scope": "临时内存角色；前后端分开计数。10 个接口返回固定结果且未记分或发奖；不是逐个小游戏通关。"
+}

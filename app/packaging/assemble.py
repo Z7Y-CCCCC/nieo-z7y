@@ -1,4 +1,4 @@
-"""Reproducible private z7y 1.0.0 release: compact program, 50 immutable part files,
+"""Reproducible private z7y 1.1.0 release: compact program, 50 immutable part files,
 a complete local ZIP, checksums and an independently curated Git source snapshot.
 """
 from pathlib import Path
@@ -50,12 +50,18 @@ def local(base):
         allowed(p)
         rel=p.relative_to(base)
         if p.suffix=='.part' or rel.as_posix()=='checksums.json':continue
-        assert rel.parts[0] in {'runtime','data','app','guide','开始使用.html','备用入口.cmd','z7y.cmd','版本说明.txt'}
+        assert rel.parts[0] in {'runtime','data','app','guide','开始使用.html','功能检查.html','备用入口.cmd','z7y.cmd','版本说明.txt'}
         if rel.parts[0]=='data':assert rel.name in ('engine.json','client.json')
         if rel.parts[0]=='runtime':assert 'site-packages' not in rel.parts and '__pycache__' not in rel.parts
+        if rel.parts[0]=='guide':
+            assert rel.name in {n+'.png' for n in ('gm-picture-dex','gm-picture-wall','gm-picture-album','gm-picture-dive','z7y-launcher','room-turn','room-lobby')}
         if rel.parts[0]=='app':
-            assert p.suffix.lower() in {'.lua','.xml','.js','.css','.html','.json','.cmd','.py','.sh','.md','.txt','.csv','.webp','.ico','.png','.cjs'}
-            if p.suffix.lower() not in {'.webp','.png','.ico'}:
+            assert p.suffix.lower() in {'.lua','.xml','.js','.css','.html','.json','.cmd','.py','.sh','.md','.txt','.csv','.webp','.ico','.png','.cjs','.z7y'}
+            if p.suffix.lower()=='.z7y':
+                assert rel.as_posix()=='app/backend/startup.z7y'
+                raw,key=runpy.run_path(str(base/'app/native-check/no-reboot/server-bundle.py'))['build'](base/'app/backend')
+                assert p.read_bytes()==raw and 'server_digest='+key in (base/'app/native-check/no-reboot/archive-lab.sh').read_text(encoding='utf8')
+            elif p.suffix.lower() not in {'.webp','.png','.ico'}:
                 content=p.read_bytes()
                 if rel.as_posix()=='app/verification/check-gm-model.py':content=content.replace(b'lab-'+b'QAtest',b'fixture')
                 assert not re.search(rb'(?:gh[pors]_[0-9a-zA-Z]{30,}|github_pat_[A-Za-z0-9_]{30,}|BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY|[a-zA-Z]:[\\/]Users[\\/]\d+|lab-(?!XXXXXX)(?=[a-zA-Z0-9]{0,5}[A-Z])(?=[a-zA-Z0-9]{0,5}[a-z])[a-zA-Z0-9]{6}(?![a-zA-Z0-9]))',content),rel
@@ -74,10 +80,11 @@ def main():
     assets=audit(base)
     index=base/'checksums.json'
     if not a.local_only:
+        runpy.run_path(str(HERE/'feature-report.py'))['render'](base)
         runpy.run_path(str(HERE/'user-guide.py'))['guide'](base)
         copy=runpy.run_path(str(HERE/'stage.py'))['copy']
         notes=base/'版本说明.txt'
-        notes.write_text('尼尔号 · z7y 版本 1.0.0　/　2026-12-13\n\n双击 z7y.cmd → 开始游戏。服务端会自动启动、退出。图文说明请打开「开始使用.html」。\n管理角色：正常退出游戏，打开 GM 工作台；可单独进入「备份与恢复」。\n\n本地单人模式，非完整旧服。真人联机、完整剧情和限时活动未还原。\n需要 Windows x64、已就绪的 WSL 2 Ubuntu。优先使用已安装的 Python 3.11–3.13（含 Tk）。\n完整程序与备份不含任何个人进度；请保留原电脑上的 Ubuntu 和本机加密存档。\n\n原客户端 NieoWin2.1.0_R1795949114 由使用者提供，保持原文件。\n离线服务端基于 ReSeer 29bf4ac9db970cec3e98cd1a64f233600c1ad162。本包只作私人离线备份。\n',encoding='utf-8-sig')
+        notes.write_text((HERE/'player-notes.txt').read_text(encoding='utf-8-sig'),encoding='utf-8-sig',newline='\r\n')
         files=local(base)
         hashes={p.relative_to(base).as_posix():digest(p) for p in files}
         assert not any(k.startswith('data/') and k.endswith('.part') for k in hashes)
@@ -89,8 +96,9 @@ def main():
         assert template.count('ZIP_DIGEST')==1
         recover=out/'z7y-restore.cmd'
         recover.write_bytes(template.replace('ZIP_DIGEST',digest(app)).replace('\n','\r\n').encode())
+        room=runpy.run_path(str(HERE/'room-package.py'))['package'](out)
         sums=out/'SHA256SUMS.txt'
-        sums.write_text(''.join(h+'  '+p.name+'\n' for p,h in [(app,digest(app)),(recover,digest(recover)),*assets]),encoding='ascii',newline='\n')
+        sums.write_text(''.join(h+'  '+p.name+'\n' for p,h in [(app,digest(app)),(recover,digest(recover)),(room,digest(room)),*assets]),encoding='ascii',newline='\n')
         if a.publish_source:
             pub=a.publish_source.resolve()
             assert pub.name=='nieo-z7y-publish' and (pub/'.git').is_dir()
@@ -110,7 +118,7 @@ def main():
         assert doc=={p.relative_to(base).as_posix():digest(p) for p in files}
         files.append(index)
     if a.full:
-        dest=out/'z7y-1.0.0-完整备份.zip'
+        dest=out/'z7y-1.1.0-完整备份.zip'
         makezip(dest,out,files+[p for p,h in assets],((p.name,h) for p,h in assets))
         result=digest(dest)
         (out/'完整包校验.txt').write_text(result+'  '+dest.name+'\n',encoding='utf-8-sig')

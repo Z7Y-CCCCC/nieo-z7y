@@ -4183,6 +4183,9 @@ item,500884,基地布置,decor-60-03.webp,11,2,60
 item,500885,基地布置,decor-60-03.webp,0,3,60
 item,500886,基地布置,decor-60-03.webp,1,3,60
 item,500887,基地布置,decor-60-03.webp,2,3,60
+scene,pvp,飞船 · 两个测试角色在同一张地图聊天,frame-pair-ship.webp,,,
+scene,pvp,首发切磋 · 胜方窗口,frame-pair-won.webp,,,
+scene,pvp,同一场切磋 · 负方窗口,frame-pair-lost.webp,,,
 scene,sign,签到日历 · 签到后,frame-sign-confirmed.webp,,,
 scene,sign,月历与奖励说明,frame-sign-reward.webp,,,
 scene,cream-bay,奶油湾的不速之客 · 加载海报,frame-spt-kalan-load1.webp,,,

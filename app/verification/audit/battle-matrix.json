@@ -1,26 +1,30 @@
 {
-  "errors": [],
-  "noNativeEnemyMoves": [],
   "missingMoves": [],
   "stats": {
     "species1": {
-      "fail": 0,
-      "pass": 1248
+      "pass": 1248,
+      "fail": 0
     },
-    "species100": {
-      "fail": 0,
-      "pass": 1248
-    },
-    "species50": {
-      "fail": 0,
-      "pass": 1248
+    "duelSync": {
+      "pass": 5603,
+      "fail": 0
     },
     "skill": {
-      "fail": 0,
-      "pass": 5603
+      "pass": 5603,
+      "fail": 0
+    },
+    "species50": {
+      "pass": 1248,
+      "fail": 0
+    },
+    "species100": {
+      "pass": 1248,
+      "fail": 0
     }
   },
   "failures": [],
+  "errors": [],
+  "noNativeEnemyMoves": [],
   "archive": "NieoWin2.1.0_R1795949114",
   "client": false
 }

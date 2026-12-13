@@ -88,6 +88,7 @@ end
 
 -- CMD 1001: LOGIN_IN (登录游戏服务器)
 local function handleLoginIn(ctx)
+    require('game/archive_link').leave()
     local session = ""
     if ctx.body and #ctx.body >= 16 then
         session = ctx.body:sub(1, 16)

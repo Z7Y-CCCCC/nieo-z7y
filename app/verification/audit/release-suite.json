@@ -1,0 +1,283 @@
+{
+  "programSHA256": "f8b3139fcc09b5f309fb544f47bc825474b8bc5a20d51ff6d18e80a97d345d19",
+  "externalWAN": false,
+  "checks": {
+    "archive": {
+      "passed": true,
+      "seconds": 6.31
+    },
+    "battle-matrix": {
+      "passed": true,
+      "seconds": 46.2
+    },
+    "content": {
+      "passed": true,
+      "seconds": 4.98
+    },
+    "gm--catalog": {
+      "passed": true,
+      "seconds": 18.14
+    },
+    "gm--no-shots": {
+      "passed": true,
+      "seconds": 40.19
+    },
+    "gm-model": {
+      "passed": true,
+      "seconds": 3.81
+    },
+    "guide": {
+      "passed": true,
+      "seconds": 12.56
+    },
+    "impaired": {
+      "passed": true,
+      "seconds": 37.61
+    },
+    "room": {
+      "passed": true,
+      "seconds": 5.97
+    },
+    "room-browser": {
+      "passed": true,
+      "seconds": 19.84
+    },
+    "service": {
+      "passed": true,
+      "seconds": 1.69
+    },
+    "viewer-input": {
+      "passed": true,
+      "seconds": 0.88
+    },
+    "world": {
+      "passed": true,
+      "seconds": 30.66
+    }
+  },
+  "evidence": {
+    "world": {
+      "mapFiles": 979,
+      "indexedMaps": 942,
+      "pairedRoutes": 941,
+      "steps": [
+        "leave",
+        "enter",
+        "list 2",
+        "walk",
+        "chat"
+      ],
+      "isolated": [
+        "tutorial",
+        "private base"
+      ],
+      "originalUI": false,
+      "elapsedSeconds": 29.66
+    },
+    "content": {
+      "calls": 3203,
+      "limited": [
+        {
+          "bytes": 4,
+          "cmd": 5001
+        },
+        {
+          "bytes": 4,
+          "cmd": 5002
+        },
+        {
+          "bytes": 0,
+          "cmd": 5003
+        },
+        {
+          "bytes": 8,
+          "cmd": 5052
+        },
+        {
+          "bytes": 4,
+          "cmd": 3201
+        },
+        {
+          "bytes": 4,
+          "cmd": 2442
+        },
+        {
+          "bytes": 4,
+          "cmd": 2444
+        },
+        {
+          "bytes": 4,
+          "cmd": 2445
+        },
+        {
+          "bytes": 4,
+          "cmd": 2446
+        },
+        {
+          "bytes": 8,
+          "cmd": 2234
+        }
+      ],
+      "configured": 5,
+      "generic": 83,
+      "calendarDays": 732,
+      "starterChoices": 3,
+      "numberedTasks": 88,
+      "seconds": 4.47,
+      "originalUI": false,
+      "scope": "临时内存角色；前后端分开计数。10 个接口返回固定结果且未记分或发奖；不是逐个小游戏通关。"
+    },
+    "battle-matrix": {
+      "errors": [],
+      "failures": [],
+      "stats": {
+        "species50": {
+          "pass": 1248,
+          "fail": 0
+        },
+        "species1": {
+          "pass": 1248,
+          "fail": 0
+        },
+        "duelSync": {
+          "pass": 5603,
+          "fail": 0
+        },
+        "species100": {
+          "pass": 1248,
+          "fail": 0
+        },
+        "skill": {
+          "pass": 5603,
+          "fail": 0
+        }
+      },
+      "missingMoves": [],
+      "noNativeEnemyMoves": [],
+      "archive": "NieoWin2.1.0_R1795949114",
+      "client": false
+    },
+    "room": {
+      "servers": 2,
+      "turns": 6,
+      "packets": [
+        44,
+        46
+      ],
+      "winnerChecks": true,
+      "persistentChanges": 0
+    },
+    "gm--catalog": {
+      "cards": 389,
+      "pages": 47,
+      "groups": {
+        "主题活动": 26,
+        "首领与对战": 16,
+        "SPT 头像": 92,
+        "剧情任务": 91,
+        "刊物与成就": 3,
+        "旧报纸": 44,
+        "小游戏": 33,
+        "精灵养成": 10,
+        "社交与家园": 6,
+        "NoNo": 3,
+        "装备与经济": 3,
+        "探索与地图": 13,
+        "荣誉手册": 47,
+        "其他资源": 2
+      },
+      "statusFilters": 8,
+      "sourceReferences": 842,
+      "visiblePreviewCards": 162,
+      "uniqueDetailImages": 160,
+      "seconds": 9.023,
+      "scope": "仅验证 GM 条目、状态、详情、文件关联与图片；不是游戏玩法或通关。"
+    },
+    "room-browser": {
+      "mode": "server",
+      "separateBrowsers": 2,
+      "separateBackends": 2,
+      "maps": [
+        1,
+        10
+      ],
+      "chat": true,
+      "bidirectionalWalk": true,
+      "rounds": 6,
+      "sameResult": true,
+      "leave": true,
+      "widths": [
+        340,
+        390,
+        1250
+      ],
+      "errors": 0,
+      "transport": "loopback HTTP",
+      "newRoom": true,
+      "reverseDecline": true
+    },
+    "impaired": {
+      "loopback": true,
+      "externalWAN": false,
+      "delayMs": [
+        45,
+        80,
+        110,
+        65
+      ],
+      "delayedRequests": 91,
+      "lostBodies": [
+        [
+          "poll",
+          "say"
+        ],
+        [
+          "send",
+          "move"
+        ],
+        [
+          "send",
+          "say"
+        ]
+      ],
+      "replayed": [
+        [
+          "poll",
+          "say"
+        ],
+        [
+          "send",
+          "move"
+        ],
+        [
+          "send",
+          "say"
+        ]
+      ],
+      "battle": {
+        "mode": "server",
+        "separateBrowsers": 2,
+        "separateBackends": 2,
+        "maps": [
+          1,
+          10
+        ],
+        "chat": true,
+        "bidirectionalWalk": true,
+        "rounds": 6,
+        "sameResult": true,
+        "leave": true,
+        "widths": [
+          340,
+          390,
+          1250
+        ],
+        "errors": 0,
+        "transport": "loopback HTTP",
+        "newRoom": true,
+        "reverseDecline": true
+      }
+    }
+  },
+  "seconds": 135.02
+}

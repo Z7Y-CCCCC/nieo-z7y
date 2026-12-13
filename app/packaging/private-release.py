@@ -3,7 +3,7 @@ import argparse, subprocess as sp, sys, json, hashlib, time, re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 REPO='Z7Y-CCCCC/nieo-z7y'
-TAG='v1.0.0'
+TAG='v1.1.0'
 def gh(*args,timeout=85):
     p=sp.run(['gh',*args],stdout=sp.PIPE,stderr=sp.PIPE,timeout=timeout)
     if p.returncode:raise RuntimeError(f'gh {args[0]} {args[1]} failed ({p.returncode})')
@@ -57,7 +57,7 @@ def main():
                 assert p.stat().st_size==part['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==part['sha256']
                 files[p]=part
     if args.kind in ('app','verify'):
-        for name in ['z7y-Windows-x64.zip','z7y-restore.cmd','SHA256SUMS.txt']:
+        for name in ['z7y-Windows-x64.zip','z7y-restore.cmd','SHA256SUMS.txt','z7y-room-server-1.1.0.zip']:
             p=root/name
             assert not p.is_symlink() and p.is_file()
             files[p]=inspect([p])[name]

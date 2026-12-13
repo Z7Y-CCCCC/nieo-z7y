@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>好友房间 · z7y</title><link rel="stylesheet" href="/room.css"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="33" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#5ce9d2" d="M20 2 37 12V29L20 39 3 29V12Z"/><path fill="#142541" d="M6 25 20 9 33 25 20 19 13 26Z"/><path fill="white" d="m10 28 20-1-10 6Z"/></svg>z7y <span>好友房间</span></div><div class="indicator" id="network" aria-live="polite">未连接</div></div></header>
+<main class="wrap">
+<section id="setup" class="card">
+<div class="line top"><div><h1>和朋友一起玩</h1><p>两边分别进入游戏，先在飞船（地图 1）碰面。</p></div><button id="reset" class="sub" hidden>取消连接</button></div>
+<div class="tabs" role="group" aria-label="选择连接方式"><button id="easy" aria-pressed="true">房间码</button><button id="manual" aria-pressed="false">互发邀请</button><button id="server" aria-pressed="false">自建服</button></div>
+<div id="serviceBox" hidden>
+<label for="serviceURL">房间服地址 · 两人填写同一个</label>
+<input id="serviceURL" type="url" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://你的域名/z7y">
+<p class="fine">仅在你们已有可信房间服时使用，不需要双方直连。服务器会转发本次游戏信息和聊天。没有服务器？切回「房间码」即可。</p>
+</div>
+<div class="columns" id="offerButtons">
+<div><h2>我是房主</h2><p id="hostExplain">生成一次性房间码，私发给一位好友。</p><label id="keyBox" hidden>房主创建口令<input id="createKey" type="password" autocomplete="off" maxlength="160" placeholder="只由房主填写"></label><button id="host" class="primary">创建房间</button></div>
+<div><h2>加入朋友</h2><label for="input" id="joinExplain">朋友发来的房间码</label><div class="entry"><textarea id="input" rows="1" maxlength="18000" spellcheck="false" placeholder="Z7Y-…"></textarea><button id="join">加入</button></div></div>
+</div>
+<div id="exchange" hidden><label id="giveLabel" for="giveCode">发给好友</label><div class="entry"><textarea id="giveCode" readonly rows="1" spellcheck="false"></textarea><button id="copy">复制</button></div>
+<div id="answerWrap" hidden><label for="answer">粘贴朋友的回执</label><div class="entry"><textarea id="answer" maxlength="18000" rows="2" spellcheck="false"></textarea><button id="finish">确认连接</button></div></div></div>
+<p id="hint" role="status"></p>
+<details id="advanced"><summary>连接说明与备用设置</summary>
+<p>房间码由 PeerJS 协助配对。互发邀请不依赖配对服务器：房主发邀请，朋友回传回执，房主确认。两种方式都通过 WebRTC 交换本次游戏数据，双方可能看到对方的网络地址。仅与信任的朋友分享邀请码。</p>
+<p>如果两边的网络都限制直连，可选填你有权使用的 TURN 中继，再重新建房。只在本页使用，不写入存档，也不包含在邀请码中。</p>
+<div class="relay"><label>中继地址<input id="turn" autocomplete="off" spellcheck="false" placeholder="turns:…"></label><label>用户名<input id="turnUser" autocomplete="off"></label><label>临时密码<input id="turnPass" autocomplete="off" type="password"></label></div>
+</details>
+<p class="fine">仅创建或加入时联网。同步昵称、角色颜色、地图位置、聊天和本次出战精灵，不发送账号、存档或 GM 权限。</p>
+</section>
+<section class="card" id="play">
+<div class="line"><h2>同地图 · 双人</h2><button class="sub" id="leave" hidden>离开房间</button></div>
+<div class="arena">
+<article id="me" class="player"><div class="avatar" aria-hidden="true"></div><div><small>我</small><h3>等待进图</h3><p class="where">请进入游戏</p><p class="pet"></p><div class="hp" hidden><i></i></div></div></article>
+<div class="vs" aria-hidden="true">VS</div>
+<article id="foe" class="player"><div class="avatar" aria-hidden="true"></div><div><small>好友</small><h3>等待好友</h3><p class="where">尚未连接</p><p class="pet"></p><div class="hp" hidden><i></i></div></div></article>
+</div>
+<div class="line action"><div><strong id="status" role="status">尚未连接</strong><p id="note">创建或加入房间后，可继续在原游戏里走动。</p></div><div class="buttons"><button id="decline" class="sub" hidden>拒绝</button><button id="invite" disabled>发起切磋</button></div></div>
+<div id="moves" hidden></div>
+<p class="fine">首发精灵 1 对 1 · 使用当前等级与技能，满血满 PP 开场，双方选好后结算。不扣道具、不给奖励、不改养成进度。</p>
+</section>
+<section class="card" id="chat"><div class="line"><h2>地图聊天</h2><span class="fine">仅本次房间</span></div><div id="messages" role="log" aria-live="polite"><p class="muted">同一张公共地图内可以发消息。游戏窗口按 F6 打开此页。</p></div>
+<form id="say" class="entry"><input id="message" maxlength="120" aria-label="消息" autocomplete="off" placeholder="输入消息，回车发送" disabled><button id="send" disabled>发送</button></form></section>
+<footer>保持首次连接的标签页打开。关闭游戏或断开房间后，仍可单人游玩。</footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="/peerjs.min.js"></script><script src="/room.js"></script>
+</body></html>

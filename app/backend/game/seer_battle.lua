@@ -1,3 +1,4 @@
+local random = require('game/archive_rng').random
 -- seer_battle.lua
 -- 赛尔号战斗系统 - 完整实现
 -- 基于前端 PetFightDLL 代码分析
@@ -191,7 +192,7 @@ function SeerBattle.calculateDamage(attacker, defender, skill, isCrit)
     local critMod = isCrit and 1.5 or 1.0
     
     -- 随机波动 (85%-100%)
-    local randomMod = (85 + math.random(0, 15)) / 100
+    local randomMod = (85 + random(0, 15)) / 100
     
     local damage = math.floor(baseDamage * stab * typeMod * critMod * randomMod)
     
@@ -231,7 +232,7 @@ function SeerBattle.checkCrit(attacker, defender, skill, isFirst)
     -- 速度等级加成
     local speedStage = (attacker.battleLv and attacker.battleLv[5]) or 0
     local bonusCrit = math.max(0, speedStage)  -- 速度等级正值增加暴击
-    return math.random(1, 16) <= (critRate + bonusCrit)
+    return random(1, 16) <= (critRate + bonusCrit)
 end
 
 -- 判断是否命中
@@ -245,7 +246,7 @@ function SeerBattle.checkHit(attacker, defender, skill)
     local stageMod = SeerBattle.getStatMultiplier(accStage - evaStage)
     
     local finalAcc = math.floor(accuracy * stageMod)
-    return math.random(1, 100) <= finalAcc
+    return random(1, 100) <= finalAcc
 end
 
 -- ==================== 状态效果处理 ====================
@@ -353,12 +354,12 @@ function SeerBattle.canAct(pet)
     -- 麻痹有25%几率无法行动
     if pet.status[SeerBattle.STATUS.PARALYSIS] and pet.status[SeerBattle.STATUS.PARALYSIS] > 0 then
         pet.status[SeerBattle.STATUS.PARALYSIS]=pet.status[SeerBattle.STATUS.PARALYSIS]-1
-        if math.random(1, 4) == 1 then
+        if random(1, 4) == 1 then
             return false, "paralysis"
         end
     end
     if pet.status.paralysis and pet.status.paralysis > 0 then
-        if math.random(1, 4) == 1 then
+        if random(1, 4) == 1 then
             return false, "paralysis"
         end
     end
@@ -366,13 +367,13 @@ function SeerBattle.canAct(pet)
     -- 害怕有50%几率无法行动
     if pet.status[SeerBattle.STATUS.FEAR] and pet.status[SeerBattle.STATUS.FEAR] > 0 then
         pet.status[SeerBattle.STATUS.FEAR] = pet.status[SeerBattle.STATUS.FEAR] - 1
-        if math.random(1, 2) == 1 then
+        if random(1, 2) == 1 then
             return false, "fear"
         end
     end
     if pet.status.fear and pet.status.fear > 0 then
         pet.status.fear = pet.status.fear - 1
-        if math.random(1, 2) == 1 then
+        if random(1, 2) == 1 then
             return false, "fear"
         end
     end
@@ -380,13 +381,13 @@ function SeerBattle.canAct(pet)
     -- 混乱有33%几率攻击自己
     if pet.status[SeerBattle.STATUS.CONFUSION] and pet.status[SeerBattle.STATUS.CONFUSION] > 0 then
         pet.status[SeerBattle.STATUS.CONFUSION] = pet.status[SeerBattle.STATUS.CONFUSION] - 1
-        if math.random(1, 3) == 1 then
+        if random(1, 3) == 1 then
             return false, "confusion"
         end
     end
     if pet.status.confusion and pet.status.confusion > 0 then
         pet.status.confusion = pet.status.confusion - 1
-        if math.random(1, 3) == 1 then
+        if random(1, 3) == 1 then
             return false, "confusion"
         end
     end
@@ -503,7 +504,7 @@ function SeerBattle.compareSpeed(pet1, pet2, skill1, skill2)
     end
     
     -- 速度相同时随机
-    return math.random(1, 2) == 1
+    return random(1, 2) == 1
 end
 
 -- ==================== 战斗实例管理 ====================
@@ -641,7 +642,7 @@ local function archiveRound(battle, playerId, enemyId, playerDot, enemyDot)
     return result
 end
 
-function SeerBattle.executeTurn(battle, playerSkillId)
+function SeerBattle.executeTurn(battle, playerSkillId, humanMove)
     battle.turn = battle.turn + 1
     battle.player.damageThisTurn, battle.enemy.damageThisTurn = 0,0
     battle.lastActionTime = os.time()
@@ -670,7 +671,10 @@ function SeerBattle.executeTurn(battle, playerSkillId)
     
     -- 使用 BattleAI 模块选择敌人技能
     local enemySkillId
-    if battle.aiType then
+    if humanMove~=nil and offline and battle.friendly then
+        assert(availableMove(battle.enemy,humanMove,false),'invalid human choice')
+        enemySkillId=humanMove
+    elseif battle.aiType then
         local BattleAI = require('game/seer_battle_ai')
         enemySkillId = BattleAI.selectSkill(battle.aiType, battle.enemy, battle.player, {turn = battle.turn})
     else
@@ -993,7 +997,7 @@ function SeerBattle.executeAttack(attacker, defender, skill, attackerUserId, isF
             local chance = args[2] or 100
             local stages = args[3] or -1
             
-            if math.random(100) <= chance then
+            if random(100) <= chance then
                 if stages < 0 then
                     -- 降低对手能力
                     defender.battleLv = defender.battleLv or {0, 0, 0, 0, 0, 0}
@@ -1020,7 +1024,7 @@ function SeerBattle.executeAttack(attacker, defender, skill, attackerUserId, isF
             local chance = args[2] or 100
             local stages = args[3] or 1
             
-            if math.random(100) <= chance then
+            if random(100) <= chance then
                 attacker.battleLv = attacker.battleLv or {0, 0, 0, 0, 0, 0}
                 local statIndex = stat + 1
                 attacker.battleLv[statIndex] = math.min(6, (attacker.battleLv[statIndex] or 0) + stages)
@@ -1045,7 +1049,7 @@ function SeerBattle.executeAttack(attacker, defender, skill, attackerUserId, isF
         local args = SkillEffects.parseArgs(effectArg)
         local chance = args[1] or 100
         local turns = args[2] or 1
-        if math.random(100) <= chance then
+        if random(100) <= chance then
             attacker.fatigue = turns
             table.insert(effectResults, {type = "fatigue", turns = turns})
         end

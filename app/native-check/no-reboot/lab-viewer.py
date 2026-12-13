@@ -170,14 +170,17 @@ def main():
     # The private Xvfb image already uses top-down BGRA; no desktop capture.
     bmi = struct.pack("<IiiHHIIiiII", 40, W, -H, 1, 32, 0, BYTES, 0, 0, 0, 0)
     root = tk.Tk()
-    title = "尼尔号 · z7y 版本 · 本地离线"
+    title = "尼尔号 · z7y 版本　F6 好友联机"
     root.title(title + "　正在等待游戏画面…")
-    root.configure(bg="black")
+    root.configure(bg="#142541")
     width = min(W, root.winfo_screenwidth() - 60, (root.winfo_screenheight() - 110) * W // H)
     root.geometry(f"{width}x{width * H // W}")
     root.minsize(480, 300)
-    canvas = tk.Frame(root, bg="black", takefocus=True)
+    canvas = tk.Frame(root, bg="#142541", takefocus=True)
     canvas.pack(fill="both", expand=True)
+    loading=tk.Label(canvas,text="正在载入尼尔号…\n\n进入地图后按 F6，可与好友联机",font=("Microsoft YaHei UI",15),
+                     bg="#142541",fg="#bbf8ee",justify="center")
+    loading.place(relx=.5,rely=.5,anchor="center")
     canvas.focus_set()
     proc = bridge(args.lab)
     audio_stop, audio_ready, audio_failed = threading.Event(), threading.Event(), threading.Event()
@@ -246,7 +249,7 @@ def main():
                 user.ReleaseDC(hwnd, dc)
 
     def tick():
-        nonlocal current, audio_status
+        nonlocal current, audio_status, loading
         if dead.is_set():
             root.title(title + "　未连接，请检查本地测试环境或重新启动")
             return
@@ -255,8 +258,12 @@ def main():
             if status != audio_status:
                 audio_status = status
                 set_title()
-            current = frames.pop()
-            draw()
+            frame=frames.pop()
+            if loading is not None and len(set(frame[::997]))>25:
+                loading.destroy();loading=None
+            if loading is None:
+                current=frame
+                draw()
         mouse.flush()
         root.after(40, tick)
 
@@ -269,6 +276,8 @@ def main():
 
     def key(event):
         nonlocal muted, volume
+        if event.keysym=='F6':
+            print('ROOM',flush=True);return 'break'
         # Tk on Windows: Ctrl and Alt. Mod1 can be Num Lock.
         if current is None or event.state & 0x20004:
             return

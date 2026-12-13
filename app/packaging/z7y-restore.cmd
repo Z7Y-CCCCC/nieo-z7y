@@ -2,8 +2,8 @@
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 cd /d "%~dp0"
-title z7y 1.0.0 - GitHub Restore
-echo 尼尔号 · z7y 版本 1.0.0　从 GitHub 私有备份恢复程序
+title z7y 1.1.0 - GitHub Restore
+echo 尼尔号 · z7y 版本 1.1.0　从 GitHub 私有备份恢复程序
 echo.
 echo 需要使用有仓库访问权限的账号登录 GitHub CLI。
 echo 总下载量约 3.3 GB。不会下载、覆盖或迁移你的角色存档。
@@ -16,7 +16,7 @@ if not exist "z7y-recovered" mkdir "z7y-recovered"
 cd /d "z7y-recovered" || goto error
 if not exist "z7y-Windows-x64.zip" (
  echo 正在下载启动器、服务端和 GM 工作台……
- gh release download v1.0.0 --repo Z7Y-CCCCC/nieo-z7y --pattern "z7y-Windows-x64.zip" --dir .
+ gh release download v1.1.0 --repo Z7Y-CCCCC/nieo-z7y --pattern "z7y-Windows-x64.zip" --dir .
  if errorlevel 1 goto error
 )
 echo 正在核对程序包和解压后的文件……

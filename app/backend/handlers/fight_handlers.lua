@@ -13,6 +13,7 @@ local SeerBattle = require('game/seer_battle')
 local Party = require('game/archive_party')
 local archive = os.getenv('NIEO_SEALED_ORIGINAL') == '1'
 local FightHandlers = {}
+local Link=require('game/archive_link')
 
 -- Only use a saved pet owned by this local character. The old format used
 -- string species IDs, while the November archive has an array of captures.
@@ -271,6 +272,7 @@ local function handleChallengeBoss(ctx, encounter)
     
     print(string.format("\27[36m[Handler] CHALLENGE_BOSS: bossId=%d, petId=%d(Lv%d)\27[0m", bossId, petId, playerLevel))
     
+    Link.pve=true
     -- Send NOTE_READY_TO_FIGHT (2503)
     local writer = BinaryWriter.new()
     writer:writeUInt32BE(2)
@@ -554,7 +556,7 @@ local function handleUseSkill(ctx, itemTurn)
             ctx.sendResponse(ResponseBuilder.build(2506, ctx.userId, 0, endWriter:toString()))
             
             user.battle = nil
-            user.inFight = false
+            user.inFight = false;Link.pve=false
             recoverAfter(user)
             if fighter and winnerId == ctx.userId then notifyProgress(ctx, fighter) end
             print(string.format("\27[32m[Handler] Fight Over: Winner=%d Reason=%d\27[0m", winnerId, reason))
@@ -575,7 +577,7 @@ end
 
 local function finishLocal(ctx, user, reason, winner)
     if user.battle then recoverAfter(user) end
-    user.battle, user.inFight = nil, false
+    user.battle, user.inFight = nil, false;Link.pve=false
     ctx.saveUserDB()
     local result = BinaryWriter.new():writeUInt32BE(reason):writeUInt32BE(winner)
     result:writeBytes(string.rep("\0", 20))
@@ -751,9 +753,19 @@ local function handleEscapeFight(ctx)
 end
 
 function FightHandlers.register(Handlers)
+    Link.bind({person=buildFighetUserInfo,simple=buildSimplePetInfo,fighter=buildFightPetInfo,action=buildAttackValue})
+    local function reg(id,fn)
+        if not Link.enabled then return Handlers.register(id,fn) end
+        Handlers.register(id,function(ctx)
+            if Link.native(id,ctx) then return true end
+            if fn then return fn(ctx) end
+            ctx.sendResponse(ResponseBuilder.build(id,ctx.userId,5001,""));return true
+        end)
+    end
+    if Link.enabled then reg(2401);reg(2402);reg(2403) end
     if archive then
         Handlers.register(2441, onProgress)
-        Handlers.register(2408, function(ctx)
+        reg(2408, function(ctx)
             local slot = #ctx.body >= 4 and BinaryReader.new(ctx.body):readUInt32BE() or -1
             local user = ctx.getOrCreateUser(ctx.userId)
             local id, level = require("game/archive_wild").lookup(user, slot)
@@ -765,13 +777,13 @@ function FightHandlers.register(Handlers)
             return handleChallengeBoss(ctx, {id=id, level=level})
         end)
     end
-    Handlers.register(2404, handleReadyToFight)
-    Handlers.register(2405, handleUseSkill)
-    Handlers.register(2406, handleUsePetItem)
-    Handlers.register(2407, handleChangePet)
-    Handlers.register(2409, handleCatchMonster)
-    Handlers.register(2410, handleEscapeFight)
-    Handlers.register(2411, function(ctx) return handleChallengeBoss(ctx) end)
+    reg(2404, handleReadyToFight)
+    reg(2405, handleUseSkill)
+    reg(2406, handleUsePetItem)
+    reg(2407, handleChangePet)
+    reg(2409, handleCatchMonster)
+    reg(2410, handleEscapeFight)
+    reg(2411, function(ctx) return handleChallengeBoss(ctx) end)
     print("\27[36m[Handlers] Fight Handlers Registered (v2.0 fixed)\27[0m")
 end
 

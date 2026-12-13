@@ -1,3 +1,4 @@
+local random = require('game/archive_rng').random
 -- Move.SideEffect contains move effect codes, NOT NewSeIdx.Idx.
 -- Limit the offline path to rules understood by this local turn engine.
 -- Unknown compound effects retain their ordinary damage, without spurious
@@ -11,7 +12,7 @@ local function stage(p,index,value)
     p.battleLv[slot]=math.max(-6,math.min(6,(p.battleLv[slot] or 0)+value))
 end
 local function chance(value)
-    return math.random(1,100)<=math.max(0,math.min(100,value or 100))
+    return random(1,100)<=math.max(0,math.min(100,value or 100))
 end
 function A.apply(attacker,defender,move,events)
     local code=move.sideEffect

@@ -1,19 +1,31 @@
-z7y 1.0.0 | 2026-12-13 | Windows x64 + WSL 2 Ubuntu
+尼尔号 z7y 1.1.0 ｜ Windows x64 + WSL 2 Ubuntu ｜ 2026-12-13
 
-[ok] clean extracted runtime and 41,248 client files
-[ok] 41,248 relative paths + file digests equal the provided game
-[ok] isolated clean backend-only backend + resources, display: False
-[ok] isolated clean client backend + resources, display: True
-[ok] scratch installation removed; no player lab opened
+一、打包、还原与存档
+[通过] 用 Windows .NET 在空目录解压完整 ZIP，校验 2,063 个文件：2,012 项程序及资源清单、checksums.json、50 个大分卷。没有多余文件。
+[通过] 在全新的 Ubuntu 临时目录由 8 个运行环境和 42 个客户端分卷重新安装。原客户端共 41,248 个相对路径，逐文件 SHA-256 全部与提供的原件一致。
+[通过] 全新临时环境独立启动登录、资源与游戏服务，随后启动原客户端，检测到非空彩色画面和混音器；没有打开或改写玩家角色。临时环境已回收。
+[通过] 从解压目录运行 z7y.cmd --check-start：本机环境探测、控制状态与首次安装提示均通过。损坏 ZIP 和不完整的已有目录均被拒绝，原内容保留。
+[通过] 私有 GitHub 的 54 个附件，名称、大小、上传状态与 SHA-256 逐一匹配。恢复脚本、校验清单、主程序和独立房间服为 4 个附件；其余为 50 个分卷。
+[通过] 在空目录从私有 GitHub 下载本版恢复入口并实际运行。中断后保留 11 个已核实分卷，补齐其余 39 个。未从本地成品复制任何分卷。2,063 个文件逐一核对通过，启动器自检通过。再次运行复用全部 50 个分卷，下载 0 个。
+[通过] 本机「启动 z7y.cmd」已切换 1.1.0，入口与新安装目录分别完成自检；1.0.0 文件夹及 ZIP 均保留，未运行旧版或改写玩家存档。
 
-[ok] offline guide: all 16 pictures and 6 sections; desktop / 390 / 340; no remote fetch
-[ok] z7y.cmd --check-start: local status, active lock, first-use controls
-[ok] launcher verify: 1,952 program entries and 8 engine + 42 client parts verified
-[ok] local full ZIP: 2,003 entries, CRC verified, part SHA-256 verified
-dd83bea3f09cb3fb2b11222d2234987b471c09448d9547452ce424a53ecafba5  z7y-1.0.0-完整备份.zip
+二、联机
+[通过] 房间码、互发邀请和自建房间服三条路径，均使用同一台电脑上的两个原版客户端、两个临时角色、两个独立浏览器和两套游戏服务。分别验证移动、双向中文聊天、一端原窗选招、一端房间页选招、每回合血量对齐、胜负、回图及离开。三次均为五回合。
+[通过] 自建房间服加设可变延迟。模拟已处理聊天、收取聊天和提交招式后丢失响应正文，三次都按原序号重试；未出现重复聊天或重复结算。非两地公网测试。
+[通过] 两个独立后端检查 941 个公共地图编号的进出、列表、移动和聊天；教程及个人基地隔离。拒绝、超时、认输、断线和重连后存档不变。
+[待实测] 需要两台异地 Windows 的实际网络。若双方无法直连，需要可用的中继或房主自建的 HTTPS 房间服。
 
-[ok] local full ZIP independently extracted by .NET; all 2,003 files matched and launcher self-check passed
-[ok] private GitHub release: all 53 assets, 3,322,587,063 bytes, SHA-256 matches
-[ok] real z7y-restore.cmd downloaded from GitHub to a fresh folder; 50 downloaded, 0 reused
-[ok] recovered 2,003 files validated, including UTF-8 file names; launcher self-check passed
-[ok] invalid ZIP and incomplete existing install rejected, no pre-existing file overwritten
+三、内容
+[通过] 从校验过的发行版主程序 ZIP 另外解出隔离副本，13 组自动化验收耗时 135.02 秒，失败 0。该计时不含原版客户端测试、全量资源读取、安装和下载。
+[通过] 逐文件读取 41,247 件资源，1,771 条本地请求与原字节相同。389 条内容中 382 条有直接文件路径，7 条仅为记录或海报。33 项小游戏资源可读，只有电池和喷水两项有原版领奖记录。
+[通过] 24 组后端回归、193 次处理器调用。另测 88 个任务编号、732 个模拟自然日、10 种固定回应，共 3,203 次调用。只有 5 个任务有专用配置，不能把进度可读写当作剧情已恢复。
+[通过] 5,603 招和 5,603 组双端重演；1,248 种精灵各测 1、50、100 级共 3,744 组。数值与状态检查不等于全部原版技能效果。
+[通过] GM 的 389 条目录、14 个类别、8 种状态、162 个有图条目。精灵 1,248/1,248，装扮 1,471/1,571，家具 327/358，荣誉 47/47。页面、操作与原版玩法分开计数。
+
+四、文件指纹（SHA-256）
+109a3016d5651bcd70879714ab4dc3466b779f0b49d6385b622e0f60ebad1e21  z7y-1.1.0-完整备份.zip  (3,323,739,962 字节)
+f8b3139fcc09b5f309fb544f47bc825474b8bc5a20d51ff6d18e80a97d345d19  z7y-Windows-x64.zip  (仅主程序)
+0f035b022e14063855d85d2188d34e2b2770a66876a8bbe47554a33b140a5d64  z7y-room-server-1.1.0.zip  (可选房间服)
+51817f345c893046646c0936d1d5ed67c799b766c3aabb7ae1daddeb688048eb  z7y/checksums.json
+
+所有程序包、发行附件和源码均不包含玩家账号、角色档、运行日志或个人加密备份。旧版 1.0.0 独立保留。

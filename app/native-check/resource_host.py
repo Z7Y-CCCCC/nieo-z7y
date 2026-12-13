@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
 import re
+import time
 from urllib.parse import unquote, urlsplit
 
 
@@ -17,6 +18,7 @@ MIMES = {
 }
 ROOT = Path(os.environ["NIEO_ASSET_ROOT"]).resolve(strict=True)
 LOCAL_IP = os.environ.get("NIEO_LOCAL_IP") == "1"
+BOOT_GATE = os.environ.get("Z7Y_WAIT_BACKEND") == "1"
 if not (ROOT / "nieo.manifest").is_file():
     raise RuntimeError("Expected the original NieoData directory")
 
@@ -61,6 +63,17 @@ class ResourceHandler(BaseHTTPRequestHandler):
         if path == "/_nieo_probe_ready":
             self.plain(200, b"NIEO_RESOURCE_PROBE_V1")
             return
+        if BOOT_GATE:
+            # The Windows executable may initialise graphics in parallel with
+            # Lua, but no game resource is released until all listeners pass.
+            end = time.monotonic() + 30
+            while not Path("/tmp/z7y-game-ready").is_file():
+                if time.monotonic() >= end:
+                    self.plain(503)
+                    return
+                time.sleep(.03)
+            if not Path("/tmp/z7y-asset-started").exists():
+                Path("/tmp/z7y-asset-started").touch()
         path = "/index.html" if path == "/" else path
         parts = path[1:].split("/")
         if any(

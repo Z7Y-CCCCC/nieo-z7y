@@ -18,6 +18,7 @@ end
 -- 注意：由于房间服务器已合并，ROOM_LOGIN 直接完成房间进入，不需要额外的 ENTER_MAP
 -- CMD 10001: ROOM_LOGIN (房间登录)
 local function handleRoomLogin(ctx)
+    require("game/archive_link").leave()
     -- 解析请求
     local reader = BinaryReader.new(ctx.body)
     local session = reader:readBytes(24)

@@ -2,7 +2,7 @@
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
 chcp 65001 >nul
-title z7y 1.0.0
+title z7y 1.1.0
 if "%~1"=="--check-start" goto check
 echo 尼尔号 · z7y 版本　正在打开启动器，请保留此窗口。
 call "app\packaging\python.cmd" "app\packaging\desktop.py"

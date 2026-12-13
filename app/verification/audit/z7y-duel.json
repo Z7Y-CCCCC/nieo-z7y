@@ -1,0 +1,10 @@
+{
+  "servers": 2,
+  "turns": 6,
+  "packets": [
+    44,
+    46
+  ],
+  "winnerChecks": true,
+  "persistentChanges": 0
+}

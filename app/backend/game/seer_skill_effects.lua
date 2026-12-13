@@ -3,6 +3,7 @@
 -- 从 data/skill_effects.xml 加载完整效果信息
 
 local XmlLoader = require("core/xml_loader")
+local random = require("game/archive_rng").random
 
 local SeerSkillEffects = {}
 local effectsMap = {}
@@ -77,7 +78,7 @@ end
 function SeerSkillEffects.getMultiHitCount(args)
     local lo=math.max(1,math.min(70,math.floor(tonumber(args[1]) or 2)))
     local hi=math.max(lo,math.min(70,math.floor(tonumber(args[2]) or 5)))
-    return math.random(lo,hi)
+    return random(lo,hi)
 end
 
 -- These are local battle rules, not official drop tables or event scripts.

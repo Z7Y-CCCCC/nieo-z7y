@@ -125,6 +125,7 @@ def main():
     if sys.argv[2:] == ["--audio"]:
         return playback(state)
     last, buf, pending = None, b"", []
+    previous = None
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
         if select.select([0], [], [], .035)[0]:
@@ -153,6 +154,13 @@ def main():
             continue
         if frame is not None:
             deadline = time.monotonic() + 20
+            # Xvfb can publish the same 4 MB surface repeatedly during boot
+            # and on paused screens. Keep input alive, but avoid encoding,
+            # transporting and repainting an identical image.
+            pixels_now = frame.tobytes() if isinstance(frame,memoryview) else frame
+            if pixels_now == previous:
+                continue
+            previous = pixels_now
             data = zlib.compress(frame, 1)
             sys.stdout.buffer.write(struct.pack(">I", len(data)) + data)
             sys.stdout.buffer.flush()

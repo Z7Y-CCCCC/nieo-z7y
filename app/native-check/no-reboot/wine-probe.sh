@@ -42,10 +42,10 @@ if [[ ${1:-} == worker ]]; then
     fi
     mkdir -p "$HOME"
     wine=/usr/lib/wine/wine64
-    xvfb='' resource='' backend='' client='' audio_pid='' audio_stream=''
+    xvfb='' resource='' backend='' client='' audio_pid='' audio_stream='' warm=''
     cleanup() {
         local pid
-        for pid in "$client" "$audio_stream" "$audio_pid" "$resource" "$backend" "$xvfb"; do
+        for pid in "$client" "$warm" "$audio_stream" "$audio_pid" "$resource" "$backend" "$xvfb"; do
             if [[ -n $pid ]]; then kill "$pid" 2>/dev/null || :; fi
         done
         if [[ -n $audio_pid && -p /state/game.pcm && ! -L /state/game.pcm ]]; then unlink /state/game.pcm; fi
@@ -62,23 +62,28 @@ if [[ ${1:-} == worker ]]; then
         exit
     fi
 
+    exec 5<&0 6>&1
     python3 -u - > /state/backend.log 2>&1 <<'PY' &
 import os
 import subprocess
 import sys
 from pathlib import Path
+linked=os.getenv("NIEO_FRIENDS")=="1" and Path("/kit/luvi-linux-x64").is_file()
 if Path("/kit/luvi-linux-x64").is_file():
-    argv = ["/kit/luvi-linux-x64", "/kit/luvit-app.zip", "--", "local.lua"]
+    argv = ["/kit/luvi-linux-x64", "/kit/luvit-app.zip", "--", "game/friend-entry.lua" if linked else "local.lua"]
 else:
     argv = ["/usr/lib/wine/wine64", "/kit/luvit.exe", "local.lua"]
 with subprocess.Popen(
     argv,
-    cwd="/state/backend", stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+    cwd="/state/backend", stdin=5 if linked else subprocess.PIPE, stdout=subprocess.PIPE,
     stderr=subprocess.STDOUT,
 ) as proc:
     if os.getenv("NIEO_SEALED_ORIGINAL") == "1":
         # Retain game milestones, not account fields or hex dumps.
         for line in proc.stdout:
+            if linked and line.startswith(b"Z7Y_EVENT ") and len(line)<=4096:
+                os.write(6,line)
+                continue
             if any(tag in line for tag in (b"[LOGIN-PARSE]", b"[CMD-105]", b"[LocalGame]", b"[Handler]", b"error:", b"stack traceback", b"[local] Save failed")):
                 if not any(tag in line.lower() for tag in (b"email", b"password", b"token", b"keyseed", b"session", b"@")):
                     sys.stdout.buffer.write(line)
@@ -91,8 +96,82 @@ with subprocess.Popen(
     raise SystemExit(code)
 PY
     backend=$!
+    exec 5<&- 6>&-
+    if [[ $asset_test == 0 ]]; then export Z7Y_WAIT_BACKEND=1; fi
     NIEO_ASSET_ROOT=/original/NieoData NIEO_LOCAL_IP="$asset_test" python3 -u /kit/resource_host.py >/state/resources.log 2>&1 &
     resource=$!
+    # Initialize the private display and Wine while the Lua data loads.
+    # Permit Wine bootstrap and graphics setup while Lua loads. The resource
+    # server holds all game content until the three readiness checks pass.
+    if [[ $phase == client ]]; then
+        echo "[verified] Display warming."
+        [[ -x $wine ]]
+        mkdir -p "$XDG_RUNTIME_DIR" /state/original
+        mkdir -m 1777 -p /tmp/.X11-unix
+        chmod 700 "$XDG_RUNTIME_DIR"
+        if [[ $asset_test == 0 && -x /opt/usr/bin/pulseaudio && -x /opt/usr/bin/parec ]]; then
+            # Private Pulse server with one synthetic output and its monitor only.
+            # No sound card, microphone, system daemon, host socket or TCP module.
+            mods=/opt/usr/lib/pulse-16.1+dfsg1/modules
+            libs=/opt/usr/lib/x86_64-linux-gnu
+            pulse_libs=$mods:$libs:$libs/pulseaudio:/usr/lib/x86_64-linux-gnu/pulseaudio
+            mkdir -m 700 /tmp/game-pulse
+            export PULSE_SERVER=unix:/tmp/game-pulse/native
+            export PULSE_RUNTIME_PATH=/tmp/game-pulse
+            if [[ -p /state/game.pcm && ! -L /state/game.pcm ]]; then unlink /state/game.pcm; fi
+            LD_LIBRARY_PATH=$pulse_libs /opt/usr/bin/pulseaudio -n --daemonize=no \
+              --exit-idle-time=-1 --use-pid-file=no --disallow-exit --disable-shm \
+              --realtime=no --high-priority=no --log-level=error --dl-search-path="$mods" \
+              -L "module-null-sink sink_name=nieo rate=44100 channels=2 format=s16le" \
+              -L "module-native-protocol-unix socket=/tmp/game-pulse/native" >/state/mixer.log 2>&1 &
+            audio_pid=$!
+            for tick in {1..35}; do
+                if [[ -S /tmp/game-pulse/native ]] || ! kill -0 "$audio_pid" 2>/dev/null; then break; fi
+                sleep 0.035
+            done
+            if [[ -S /tmp/game-pulse/native ]] && mkfifo -m 600 /state/game.pcm; then
+                LD_LIBRARY_PATH=$pulse_libs /opt/usr/bin/parec --raw --format=s16le --rate=44100 \
+                  --channels=2 --latency-msec=50 --device=nieo.monitor >/state/game.pcm 2>>/state/mixer.log &
+                audio_stream=$!
+                echo "[verified] Private playback mixer ready."
+            else
+                unset PULSE_SERVER PULSE_RUNTIME_PATH
+                echo "[probe] Mixer unavailable, continuing without sound."
+            fi
+        fi
+        # Do not rewrite 72.7 MB on every launch. A missing or different
+        # working copy still comes from the checksum-verified original.
+        [[ ! -L /state/original/Nieo.exe ]]
+        if ! cmp -s /original/Nieo.exe /state/original/Nieo.exe; then
+            cp --reflink=auto /original/Nieo.exe /state/original/Nieo.exe
+        fi
+        if [[ ! -L /state/original/NieoData ]]; then ln -s /original/NieoData /state/original/NieoData; fi
+        Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp >/state/display.log 2>&1 &
+        xvfb=$!
+        for tick in {1..50}; do xdotool getdisplaygeometry >/dev/null 2>&1 && break; sleep 0.03; done
+        xdotool getdisplaygeometry
+        /usr/lib/wine/wineserver -p25 >/dev/null 2>&1 || :
+        graphics=()
+        if [[ ${2:-} == gl ]]; then graphics=(--graphics gl); fi
+        if [[ $asset_test == 0 ]]; then
+            python3 -I -S -B - <<'PY'
+import http.client,time
+until=time.monotonic()+12
+while time.monotonic()<until:
+    c=http.client.HTTPConnection("127.0.0.1",37777,timeout=.6)
+    try:
+        c.request("GET","/_nieo_probe_ready")
+        if c.getresponse().read()==b"NIEO_RESOURCE_PROBE_V1":break
+    except (OSError,http.client.HTTPException):pass
+    finally:c.close()
+    time.sleep(.05)
+else:raise SystemExit("Local resource listener unavailable")
+PY
+            (cd /state/original; exec "$wine" Nieo.exe --hostname 127.0.0.1 --port 37777 "${graphics[@]}") </dev/null >/state/client.log 2>&1 &
+            client=$!
+            echo "[verified] Client bootstrap running; content gated."
+        fi
+    fi
     if ! python3 - "$backend" "$resource" <<'PY'
 import os, socket, sys, time, urllib.request
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -116,7 +195,7 @@ for _ in range(188):
                 break
     except OSError:
         pass
-    time.sleep(0.25)
+    time.sleep(0.06)
 else:
     raise SystemExit("Offline backend was not ready; client not started.")
 PY
@@ -124,57 +203,18 @@ PY
         tail -n 25 /state/backend.log /state/resources.log >&2
         exit 1
     fi
+    touch /tmp/z7y-game-ready
     echo "[verified] Local login, game and resource listeners are ready."
     if [[ $phase == backend-only ]]; then
         echo "[verified] Backend-only run completed; Nieo.exe was not executed."
         exit 0
     fi
 
-    [[ -x $wine ]]
-    mkdir -p "$XDG_RUNTIME_DIR" /state/original
-    mkdir -m 1777 -p /tmp/.X11-unix
-    chmod 700 "$XDG_RUNTIME_DIR"
-    if [[ $asset_test == 0 && -x /opt/usr/bin/pulseaudio && -x /opt/usr/bin/parec ]]; then
-        # Private Pulse server with one synthetic output and its monitor only.
-        # No sound card, microphone, system daemon, host socket or TCP module.
-        mods=/opt/usr/lib/pulse-16.1+dfsg1/modules
-        libs=/opt/usr/lib/x86_64-linux-gnu
-        pulse_libs=$mods:$libs:$libs/pulseaudio:/usr/lib/x86_64-linux-gnu/pulseaudio
-        mkdir -m 700 /tmp/game-pulse
-        export PULSE_SERVER=unix:/tmp/game-pulse/native
-        export PULSE_RUNTIME_PATH=/tmp/game-pulse
-        if [[ -p /state/game.pcm && ! -L /state/game.pcm ]]; then unlink /state/game.pcm; fi
-        LD_LIBRARY_PATH=$pulse_libs /opt/usr/bin/pulseaudio -n --daemonize=no \
-          --exit-idle-time=-1 --use-pid-file=no --disallow-exit --disable-shm \
-          --realtime=no --high-priority=no --log-level=error --dl-search-path="$mods" \
-          -L "module-null-sink sink_name=nieo rate=44100 channels=2 format=s16le" \
-          -L "module-native-protocol-unix socket=/tmp/game-pulse/native" >/state/mixer.log 2>&1 &
-        audio_pid=$!
-        for tick in {1..35}; do
-            if [[ -S /tmp/game-pulse/native ]] || ! kill -0 "$audio_pid" 2>/dev/null; then break; fi
-            sleep 0.08
-        done
-        if [[ -S /tmp/game-pulse/native ]] && mkfifo -m 600 /state/game.pcm; then
-            LD_LIBRARY_PATH=$pulse_libs /opt/usr/bin/parec --raw --format=s16le --rate=44100 \
-              --channels=2 --latency-msec=50 --device=nieo.monitor >/state/game.pcm 2>>/state/mixer.log &
-            audio_stream=$!
-            echo "[verified] Private playback mixer ready."
-        else
-            unset PULSE_SERVER PULSE_RUNTIME_PATH
-            echo "[probe] Mixer unavailable, continuing without sound."
-        fi
-    fi
-    cp /original/Nieo.exe /state/original/Nieo.exe
-    if [[ ! -L /state/original/NieoData ]]; then ln -s /original/NieoData /state/original/NieoData; fi
-    Xvfb "$DISPLAY" -screen 0 1280x800x24 -nolisten tcp >/state/display.log 2>&1 &
-    xvfb=$!
-    for tick in {1..50}; do xdotool getdisplaygeometry >/dev/null 2>&1 && break; sleep 0.1; done
-    xdotool getdisplaygeometry
     echo "[probe] Opening unchanged Nieo.exe in private Wine."
-    graphics=()
-    if [[ ${2:-} == gl ]]; then graphics=(--graphics gl); fi
-    (cd /state/original; exec "$wine" Nieo.exe --hostname 127.0.0.1 --port 37777 "${graphics[@]}") </dev/null >/state/client.log 2>&1 &
-    client=$!
+    if [[ -z $client ]]; then
+        (cd /state/original; exec "$wine" Nieo.exe --hostname 127.0.0.1 --port 37777 "${graphics[@]}") </dev/null >/state/client.log 2>&1 &
+        client=$!
+    fi
     held=0
     last_pointer=0
     while kill -0 "$client" 2>/dev/null; do
@@ -213,6 +253,12 @@ PY
                 esac
             done < /state/input.processing
             unlink /state/input.processing
+        fi
+        # Do not write 4 MB blank frames ten times per second while a brand
+        # new Wine prefix is being prepared. Control/stop remains responsive.
+        if [[ $asset_test == 0 && ! -e /tmp/z7y-asset-started ]]; then
+            sleep .07
+            continue
         fi
         if xwd -silent -root -out /state/view.tmp 2>/dev/null; then
             mv /state/view.tmp /state/view.xwd

@@ -1,0 +1,14 @@
+{
+  "pairLimit": 2,
+  "simultaneousGuests": 2,
+  "duplicateDelivery": false,
+  "orderedEvents": 44,
+  "maxBatch": 40,
+  "ackReplay": true,
+  "separateRooms": true,
+  "leaveWakesPeer": true,
+  "expiry": true,
+  "missingHeartbeat": true,
+  "publicFieldsOnly": true,
+  "network": "none"
+}

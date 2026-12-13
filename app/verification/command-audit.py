@@ -19,13 +19,16 @@ routes={}
 for module in modules:
     path="handlers/"+module+".lua"
     text=read(path)
-    for m in re.finditer(r"^[ \t]*Handlers\.register\((\d+),\s*(\w+)",text,re.M):
+    for m in re.finditer(r"^[ \t]*(?:Handlers\.register|reg)\((\d+),\s*(\w+)",text,re.M):
         n=int(m[1]);f=m[2]
         location=text.find("local function "+f+"(") if f!="function" else -1
         line=text.count("\n",0,m.start() if location<0 else location)+1
         code=text[location:text.find("\nend",location)] if location>=0 else ""
         registry[n]=(module,path+":"+str(line),f,code)
         routes.setdefault(n,[]).append(module)
+for n in [2401,2402,2403]:
+    if 'reg('+str(n)+')' in read('handlers/fight_handlers.lua'):
+        registry[n]=('fight_handlers','game/archive_link.lua','Link.native','ctx.')
 extra={9297:"LOCAL_DAILY_CLAIM",9298:"LOCAL_DAILY_CALENDAR",70003:"LOCAL_HONOR_VIEW"}
 local={80008:"游戏服务独立心跳"}
 login={104,105,106,108}
@@ -42,7 +45,7 @@ issues={2303:"按 16 字节记录，原版 448 只、16 页逐格核对；初开
         9298:"后端保存月度位图；原版日历显示和整月奖品未打通",2202:"仅有 5 条任务配置，其他 ID 完成没有相应内容",
         2310:"恢复后如数值未刷新，重新选中或重开精灵包",2309:"只检查现有样本，不代表全图鉴或全套进化",
         2409:"比比鼠、皮皮入包；本地确定捕获，满仓先拒绝不扣胶囊。一次捕捉后任务 90 回调报错",2411:"实测模拟室 336 投影 0、1、2 分别为蘑菇怪、雷伊、哈莫雷特。仅本地普通结算，不代表原 SPT 规则和奖励",
-        2401:"独立单人环境，无真人对端，邀请链路不完整",2402:"取消邀请未打通",2403:"接战与双人结算未打通",
+        2401:"仅联机房间的同图好友；原版面板邀请仅适配已知目标格式，建议从 F6 操作",2402:"联机房间支持取消，非跨服匹配",2403:"请从 F6 房间明确接战；不由原版 2403 自动替玩家确认",
         2410:"实测皮皮练习战确认逃跑并返回草原",2505:"多回合已见双方招式与胜负；旧布局曾出现 #2030 或异常回血，详见验收表",
         2601:"机械室原版领取挖矿钻头，库存 1，赛尔豆不变。不是全部商品验证",
         2606:"原版机械室的电池测试和喷水测试均已实测领取，各三件入库，赛尔豆不变；重复领取不增发有后端断言",
@@ -86,8 +89,13 @@ for n in sorted(set(names)|set(registry)|set(extra)):
     elif not any(k in code for k in ("ctx.","user.","userDB","saveNonoData","getNonoData")) and func!="function":
         state="需复核实现"
     else:state="有专用处理器，非完成判定"
-    if n in {2314,2315,2351,5001,5002,5003,5052,3201,2415,2425,4001,2902}:coverage="后端确认限制"
+    if n in {2314,2315,2351,5001,5002,5003,5052,3201,2415,2425,4001,2902,2442,2444,2445,2446,2234}:coverage="后端确认限制"
+    if n in {2201,2202,2203,2204}:coverage+="＋88 个剧情编号读写断言"
+    if n in {9297,9298}:coverage+="＋732 天跨月跨年断言"
     note=issues.get(n,"")
+    if n in (2001,2002,2003,2051,2052,2101,2102,2401,2404,2405,2410,2503,2504,2505,2506):
+        coverage+="＋双端联机断言"
+    if n in (2401,2402,2403):state="双人房间适配，非完整原服匹配"
     if len(routes.get(n,[]))>1:note+=("；" if note else "")+"注册顺序 "+" → ".join(routes[n])
     if n in {1,2,3,109,111,80001,80002}:note="登录或注册相关，不据游戏服务注册表断言可用性"
     if not note and state.startswith("占位"):note="仅有响应不代表会改变游戏状态或得到奖励"
