@@ -1,0 +1,23 @@
+{
+  "map": 17,
+  "species": 42,
+  "level": 5,
+  "originalClient": true,
+  "scratchRole": true,
+  "gmSetup": [
+    "outfit",
+    "map",
+    "level",
+    "lead training"
+  ],
+  "challenge": 2411,
+  "ready": 2404,
+  "turns": 1,
+  "victory": true,
+  "coinsDelta": 50,
+  "settlements": 1,
+  "mapListAfterVictory": true,
+  "persisted": true,
+  "routeDiagnostics": 1,
+  "originalFirstWinReward": false
+}

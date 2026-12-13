@@ -15,7 +15,7 @@ const root=path.resolve(process.argv[2]),dir=path.resolve(__dirname,'../verifica
    await page.setViewportSize({width,height:width>680?980:844});
    const res=await page.evaluate(async()=>{
     const imgs=[...document.images];imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.decode()));
-    for(const a of document.links)if(a.hash&&!document.getElementById(a.hash.slice(1)))throw new Error('Missing section');
+    for(const a of document.links)if(a.hash&&a.pathname===location.pathname&&!document.getElementById(a.hash.slice(1)))throw new Error('Missing section');
     return [document.documentElement.scrollWidth,window.innerWidth,imgs.length,document.querySelectorAll('section').length,Array.from(document.links).filter(a=>!a.hash).map(a=>a.href)]
    });
    assert(res[0]<=res[1]+1,JSON.stringify(res.slice(0,4)));assert(res[2]>=22);assert.equal(res[3],7);
@@ -62,6 +62,12 @@ const root=path.resolve(process.argv[2]),dir=path.resolve(__dirname,'../verifica
   await page.fill('#q','电池');assert.equal(await n(),1);
   await page.fill('#q','不存在的游戏标题');assert.equal(await n(),0);assert(await page.isVisible('#empty'));
   await press('主题活动');assert.equal(await n(),26);
+  await press('bosses');assert.equal(await n(),5);
+  assert.equal(await page.locator('article:visible figure img').count(),5);
+  const bossNames=(await page.locator('article:visible h2').allTextContents()).join(' ');
+  for(const name of ['钢牙鲨','里奥斯','蘑菇怪','雷伊','哈莫雷特'])assert(bossNames.includes(name),name);
+  await page.goto(pathToFileURL(path.join(root,'功能检查.html')).href+'#bosses');
+  await page.reload();assert.equal(await n(),5);
   await press('pvp');assert.equal(await n(),1);
   assert.match(await page.locator('article:visible h2').innerText(),/好友房间/);
   await page.locator('article:visible summary').click();assert(await page.locator('article:visible li').first().isVisible());

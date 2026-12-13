@@ -9,7 +9,9 @@ const el = id => document.getElementById(id);
 const items = Array.from(document.querySelectorAll('article'));
 const fields = ['q','group','state','photos'];
 const simplify = s => s.toLowerCase().replace(/\s+/g,'');
-const index = items.map(r => simplify(r.textContent));
+// Keep fields separate: "部分实测" + "首领与对战" must not match "实测首领".
+const index = items.map(r => Array.from(r.querySelectorAll('em,h2,p,small,li,figcaption'),
+  n => simplify(n.textContent)).concat(simplify(r.dataset.group)).join('|'));
 function filter() {
   const text = simplify(el('q').value), group = el('group').value, state = el('state').value;
   let n=0;
@@ -30,6 +32,7 @@ for(const id of fields) el(id).addEventListener('input',filter);
 for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{
   reset();const k=b.dataset.filter;
   if(k==='pvp')el('q').value='好友房间';
+  else if(k==='bosses')el('q').value='实测首领';
   else if(k==='played')el('state').value='原版实测';
   else if(k)el('group').value=k;
   filter();
@@ -37,6 +40,7 @@ for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{
 function jump(){
   if(location.hash==='#minis'){reset();el('group').value='小游戏';}
   if(location.hash==='#events'){reset();el('group').value='主题活动';}
+  if(location.hash==='#bosses'){reset();el('q').value='实测首领';}
   filter();
 }
 addEventListener('hashchange',jump);jump();
@@ -66,7 +70,12 @@ def render(root):
     assert len([r for r in checked if r[2]=='通过'])==assets['contentPassed']
     assert len([r for r in checked if r[0]=='小游戏' and r[2]=='通过'])==assets['miniPassed']
     assert sum(r[2]=='双端处理器通过' for r in read('world-routes.csv'))==world['pairedRoutes']
-    assert all(load(audit/('native-'+n+'.json'))['returnedToMap'] for n in ('server','short'))
+    assert all(load(audit/('native-'+n+'.json'))['returnedToMap'] for n in ('server','short','manual'))
+    assert {r['key'] for r in rows if '实测首领' in r['note']}=={'spt-34','spt-42','spt-47','spt-70','spt-216'}
+    for mid,num in ((17,42),(22,34)):
+        field=load(audit/('field-'+str(mid)+'.json'))
+        assert (field['map'],field['species'],field['settlements'])==(mid,num,1)
+        assert all(field[k] for k in ('victory','persisted','mapListAfterVictory','originalClient'))
     story=load(audit/'story-summary.json')
     tasks={int(r[0]):r for r in read('story-check.csv')}
     assert len(tasks)==story['numberedTasks']==88 and story['generic']==83
@@ -128,7 +137,7 @@ figure{width:164px;flex-shrink:0;text-align:center}figure img{display:block;widt
 <p>原包读取 {assets['scanned']:,} 个资源，逐字节核对 {assets['localHTTP']:,} 条本地路径。{world['pairedRoutes']} 张公共地图通过双端消息测试，不代表全部能从星图进入。</p></header>
 <div class="links"><a href="app/verification/audit/z7y-minigames.csv">小游戏清单</a><a href="app/verification/audit/story-check.csv">剧情检查</a><a href="app/verification/audit/world-routes.csv">地图检查</a><a href="app/verification/audit/command-coverage.csv">服务端命令</a><a href="app/verification/audit/z7y-content-check.csv">全部检查记录</a></div>
 <div class="filters"><input type="search" id="q" aria-label="搜索名称、说明或文件" placeholder="输入雷伊、潜水装、任务编号等"><select id="group" aria-label="分类"><option value="">所有分类</option>{options(groups)}</select><select id="state" aria-label="实测状态"><option value="">所有状态</option>{options(states)}</select><label><input id="photos" type="checkbox"> 只看有图</label></div>
-<div class="tools"><button data-filter="played">原版实测</button><button data-filter="主题活动">主题活动</button><button data-filter="小游戏">小游戏</button><button data-filter="pvp">好友联机</button><button data-filter="">全部重置</button><output id="count" aria-live="polite"></output></div>
+<div class="tools"><button data-filter="played">原版实测</button><button data-filter="bosses">实测首领</button><button data-filter="主题活动">主题活动</button><button data-filter="小游戏">小游戏</button><button data-filter="pvp">好友联机</button><button data-filter="">全部重置</button><output id="count" aria-live="polite"></output></div>
 <noscript>已列出全部条目。未开启脚本时请用浏览器的查找功能。</noscript><p id="empty" hidden>没有符合条件的条目。可以清除筛选或换个关键词。</p>'''
     html+=''.join(v for _,v in sorted(cards,key=lambda v:v[0]))
     html+='<footer><a href="#top">回到顶部</a>　·　<a href="开始使用.html#friends">如何和朋友玩</a></footer></main><script>'+SCRIPT+'</script></body></html>'

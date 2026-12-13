@@ -1,58 +1,58 @@
 {
-  "programSHA256": "f8b3139fcc09b5f309fb544f47bc825474b8bc5a20d51ff6d18e80a97d345d19",
+  "programSHA256": "30c853cb0334d53a513b5147a32df5bed0530675c89706aed27d16bb5c633b71",
   "externalWAN": false,
   "checks": {
     "archive": {
       "passed": true,
-      "seconds": 6.31
+      "seconds": 112.66
     },
     "battle-matrix": {
       "passed": true,
-      "seconds": 46.2
+      "seconds": 44.0
     },
     "content": {
       "passed": true,
-      "seconds": 4.98
+      "seconds": 22.61
     },
     "gm--catalog": {
       "passed": true,
-      "seconds": 18.14
+      "seconds": 53.03
     },
     "gm--no-shots": {
       "passed": true,
-      "seconds": 40.19
+      "seconds": 105.69
     },
     "gm-model": {
       "passed": true,
-      "seconds": 3.81
+      "seconds": 4.89
     },
     "guide": {
       "passed": true,
-      "seconds": 12.56
+      "seconds": 41.91
     },
     "impaired": {
       "passed": true,
-      "seconds": 37.61
+      "seconds": 44.3
     },
     "room": {
       "passed": true,
-      "seconds": 5.97
+      "seconds": 15.49
     },
     "room-browser": {
       "passed": true,
-      "seconds": 19.84
+      "seconds": 61.08
     },
     "service": {
       "passed": true,
-      "seconds": 1.69
+      "seconds": 2.5
     },
     "viewer-input": {
       "passed": true,
-      "seconds": 0.88
+      "seconds": 2.39
     },
     "world": {
       "passed": true,
-      "seconds": 30.66
+      "seconds": 35.51
     }
   },
   "evidence": {
@@ -72,9 +72,11 @@
         "private base"
       ],
       "originalUI": false,
-      "elapsedSeconds": 29.66
+      "elapsedSeconds": 32.55
     },
     "content": {
+      "calendarDays": 732,
+      "starterChoices": 3,
       "calls": 3203,
       "limited": [
         {
@@ -120,18 +122,16 @@
       ],
       "configured": 5,
       "generic": 83,
-      "calendarDays": 732,
-      "starterChoices": 3,
       "numberedTasks": 88,
-      "seconds": 4.47,
+      "seconds": 18.89,
       "originalUI": false,
       "scope": "临时内存角色；前后端分开计数。10 个接口返回固定结果且未记分或发奖；不是逐个小游戏通关。"
     },
     "battle-matrix": {
       "errors": [],
-      "failures": [],
+      "missingMoves": [],
       "stats": {
-        "species50": {
+        "species100": {
           "pass": 1248,
           "fail": 0
         },
@@ -143,7 +143,7 @@
           "pass": 5603,
           "fail": 0
         },
-        "species100": {
+        "species50": {
           "pass": 1248,
           "fail": 0
         },
@@ -152,7 +152,7 @@
           "fail": 0
         }
       },
-      "missingMoves": [],
+      "failures": [],
       "noNativeEnemyMoves": [],
       "archive": "NieoWin2.1.0_R1795949114",
       "client": false
@@ -162,7 +162,7 @@
       "turns": 6,
       "packets": [
         44,
-        46
+        45
       ],
       "winnerChecks": true,
       "persistentChanges": 0
@@ -190,7 +190,7 @@
       "sourceReferences": 842,
       "visiblePreviewCards": 162,
       "uniqueDetailImages": 160,
-      "seconds": 9.023,
+      "seconds": 19.71,
       "scope": "仅验证 GM 条目、状态、详情、文件关联与图片；不是游戏玩法或通关。"
     },
     "room-browser": {
@@ -279,5 +279,5 @@
       }
     }
   },
-  "seconds": 135.02
+  "seconds": 313.09
 }

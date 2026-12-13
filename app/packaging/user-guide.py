@@ -82,7 +82,7 @@ footer{font-size:13px;color:#51617c;text-align:center}details{border-top:1px sol
     content+=strip(('dive-new-open','机械室 · 特殊装置领取舱'),('dive-new-puzzle','潜水装 · 电池测试'),('dive-shark-scene','海底 · 洞口的挑战提示'))
     content+='''<h3>③ 机械室 → 喷水套装 → 火山星深处</h3><p>从同一领取舱选右侧蓝色装置。根据问号提示完成喷水测试，失败能重试。穿齐后，从里奥斯资料页到火山星山洞深处；用画面下方的准星互动，灭火、让上方岩石落下铺路，走到右侧触发海盗对话。</p>'''
     content+=strip(('water-test-b-jet','喷水测试 · 游戏实景'),('water-success-next','原版提示 · 喷水套装已入库'),('water-first-walk','穿过岩石 · 已抵达右侧'))
-    content+='''<p class="tip">两套装扮都已在游戏里通关并领取，各增加 3 件，赛尔豆不变。海底与火山星的挑战原先都会进入比比鼠战斗；按原窗请求修正后，后端已核对钢牙鲨和里奥斯的编号，尚未在原游戏里复测修正后两战的结果。</p></section>'''
+    content+='''<p class="tip">两套装扮都已在游戏里通关并领取，各增加 3 件，赛尔豆不变。钢牙鲨和里奥斯已在原游戏中分别获胜、结算、回图并保存。复测时用 GM 给临时角色配好装备和等级，再在地图里触发挑战。只有本地普通结算，不含旧服专属掉落。<a href="功能检查.html#bosses">看五个实测首领及入口</a></p></section>'''
     content+='<section id="state"><h2>功能总结 · 2026-12-13</h2>'
     content+=facts([('已实际操作','本机登录、建角、换图、重开读档、部分野怪和练习战、捕捉、主动换宠、倒下接力、战中用药、升级、仓库存取、基地布置、两项装置小游戏。'),
         ('图片与目录',f'精灵 {info["pets"]:,}/{info["species"]:,}；可穿装扮 {info["dress"]:,}/{info["dressRecords"]:,}；家具 {info["furniture"]}/{info["furnitureRecords"]}；荣誉手册 47/47。{len(atlas["entries"])} 个内容条目中 {info["entries"]} 个有相关图，实景与资料共 {info["originalScreens"]} 张去重画面。缺图保留名称和编号，不用相似图顶替。'),

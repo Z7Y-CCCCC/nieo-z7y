@@ -19,7 +19,8 @@ def source():
         yield ROOT/'verification'/name
     for name in ('z7y-content-check.csv','z7y-minigames.csv','z7y-asset-check.json','z7y-duel.json','room-manual.json','room-short.json',
                  'room-server.json','room-service-behavior.json','native-server.json','native-short.json','world-routes.csv',
-                 'world-summary.json','catalog-ui.json','startup-release110.json','story-summary.json','story-check.csv'):
+                 'world-summary.json','catalog-ui.json','startup-release110.json','story-summary.json','story-check.csv',
+                 'native-manual.json','field-17.json','field-22.json'):
         p=ROOT/'verification/audit'/name
         if p.is_file():yield p
     for name in ['config','core','data','game','handlers','servers','utils']:

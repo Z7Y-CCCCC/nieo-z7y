@@ -159,7 +159,7 @@ function fieldPane(){
  const opts=[[0,'不变'],...fields.map(([map,id])=>[map,C.maps[map][0]+' · '+petInfo(id).name])];
  return pane('星球首领',`<div class="stack"><div class="fortRoster fieldRoster">${cards}</div>
  ${form('fieldLevel',`<div class="formgrid">${num('首领等级','fieldLevel',D.fieldLevel,1,100,'两处共用，默认 1 级。不影响模拟室与草原。')}${sel('下次登录地点','visitMap',opts,0)}</div>`)}
- ${note('原版路线已走到挑战。已按地图修正对手，后端测试通过，尚未在原窗复测修正后的胜负。仅本地普通结算。')}</div>`,'','fieldPane')
+ ${note('钢牙鲨和里奥斯已在原游戏窗口实测获胜、结算并回图。用 GM 备好装备后，仍需在地图内触发挑战。仅普通结算，不含原服首胜奖励。')}</div>`,'','fieldPane')
 }
 function grassPane(){
  const choices=C.pets.filter(p=>p.walk);
