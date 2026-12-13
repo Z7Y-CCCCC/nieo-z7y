@@ -1,0 +1,172 @@
+/* Artwork stays local and is clipped at the exact bounds of each game tile. */
+.photo{position:relative;display:inline-grid;place-items:center;flex:none;margin:0;padding:0;overflow:hidden;vertical-align:middle;cursor:zoom-in;border:1px solid #d9e4f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px #17346408;transition:border-color .14s,box-shadow .14s}
+.photo:hover,.photo:focus-visible{border-color:#4278e5;box-shadow:0 0 0 3px #2667de1d}
+.photo.square{width:54px;height:54px;padding:2px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.photo.largePhoto{width:74px;height:74px;padding:4px;border-radius:15px}
+.dialogbody .photo.largePhoto{width:94px;height:94px}
+.originalSprite{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;width:100%;border-radius:inherit;isolation:isolate}
+.photo.square .originalSprite{height:100%;border-radius:9px}
+.originalSprite img{position:absolute;display:block;pointer-events:none;max-width:none;max-height:none}
+.photo.landscape{width:100px;aspect-ratio:1.71;border-radius:9px;background:#eaf0f9}
+.photo.landscape .originalFrame{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.photo.landscape.widePhoto{width:100%;aspect-ratio:auto}
+.photo.landscape.widePhoto .originalFrame{height:auto;object-fit:contain}
+.photoCaption,.pictureLine,.compareLine,.quickPick{display:flex;align-items:center;gap:12px;min-width:0}
+.photoCaption small,.photoMeta small,.compareLine small{display:block;margin-top:5px;line-height:1.5;overflow-wrap:anywhere}
+.photoCaption>div,.pictureLine>div,.itemTitle>div,.photoMeta>div{min-width:0;overflow-wrap:anywhere}
+.photoCaption>div{flex:1}
+.eventPhotos{display:grid;gap:10px;min-width:0}
+.sceneAlbum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr));gap:16px}
+.sceneAlbum article{display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:13px;min-width:0;overflow:hidden}
+.sceneAlbum .photo.landscape{width:100%;aspect-ratio:1.78;border:0;border-radius:0}
+.sceneAlbum .photo.landscape .originalFrame{object-fit:contain}
+.sceneAlbum .photo.landscape:focus-visible{outline-offset:-4px}
+.albumCaption{padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1}
+.albumCaption h3,.albumCaption small{overflow-wrap:anywhere}
+.albumCaption h3{font-size:14px;line-height:1.5;margin-bottom:4px}
+.albumCaption small{font-size:12px;line-height:1.5}
+.albumCaption button{flex:none}
+.sceneAlbum article:only-child{max-width:540px}
+.fortPane{scroll-margin-top:82px}
+.fieldPane{scroll-margin-top:82px}
+.suitShortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px;margin-top:18px}
+.suitShortcuts article{display:grid;gap:12px;border:1px solid var(--edge);border-radius:14px;padding:14px;min-width:0}
+.suitShortcuts .photo.square{width:54px;height:54px}
+.divePieces{display:grid;gap:10px}
+.divePieces .compareLine{justify-content:space-between}
+.divePieces .compareLine>.tag{flex:none}
+.fortIntro{display:flex;gap:15px;align-items:center;min-width:0}
+.fortIntro p,.fortName p{font-size:13px;line-height:1.6;margin:4px 0 0}
+.fortRoster{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fieldRoster{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fieldRoster .fortName{gap:9px}
+.fortRoster article{border:1px solid var(--edge);border-radius:14px;overflow:hidden;min-width:0}
+.fortRoster .photo.landscape{border:0;width:100%;border-radius:0;display:grid}
+.fortRoster .photo.landscape:focus-visible{outline-offset:-4px}
+.fortName{padding:11px 14px}.fortName .photo.square{width:50px;height:50px}
+.fortForm .switch{align-self:center}
+@media(max-width:760px){
+ .fortRoster{grid-template-columns:1fr;gap:10px}
+ .fortRoster article{display:flex;align-items:center;gap:10px;padding:9px}
+ .fortRoster .photo.landscape,.fortIntro .photo.landscape{width:32%;border-radius:7px}
+ .fortName{padding:0;min-width:0}.fortName .photo.square{width:40px;height:40px}
+ .fortName .itemTitle{gap:7px}.fortName p{font-size:12px}.fortIntro{gap:12px}
+}
+@media(max-width:400px){
+ .fortIntro{align-items:start;flex-direction:column}.fortIntro .photo.landscape{width:100%}
+ .fortRoster article{gap:7px;padding:7px}.fortName .photo.square{width:35px;height:35px}
+}
+.frameStrip{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.frameStrip:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.frameStrip .photo{width:100%}
+.photoMeta{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border-top:1px solid var(--edge)}
+.photoMeta strong{overflow-wrap:anywhere}.photoNav{flex:none;gap:6px}.photoNav[hidden]{display:none}
+.photoNav .num{font-size:13px;text-align:center;min-width:48px}
+#lightbox{width:min(470px,calc(100% - 28px));overscroll-behavior:contain}
+#lightbox::backdrop{background:#06132cca;backdrop-filter:blur(4px)}
+#lightbox.sceneBox{width:min(1152px,calc(100% - 28px))}
+#lightbox .dialoghead{gap:9px}#lightbox h2{font-size:18px;overflow-wrap:anywhere}
+#lightbox .photoStage{display:grid;place-items:center;min-height:120px;padding:32px;background:#f2f6fc}
+#lightbox .photoStage .originalSprite{width:min(50vw,224px,42vh);border-radius:20px;box-shadow:0 10px 35px #0a28551a;outline:8px solid #fff}
+#lightbox.sceneBox .photoStage{padding:0;background:#0e2039}
+#lightbox .originalFrame{display:block;width:100%;max-height:calc(88dvh - 168px);object-fit:contain}
+body:has(#lightbox[open]){overflow:hidden}
+.entry .pictureLine{flex:1}
+.entry .photo.mapPhoto{width:86px}
+.baseRow .itemTitle>.photo,.table .photo{width:50px;height:50px}
+.wornSlot .photo{width:56px;height:56px}
+.compareLine{justify-content:space-between;border-bottom:1px solid var(--edge);padding:9px 0}
+.compareLine:last-child{border:0}.compareLine .tag{flex-shrink:0}
+.habitat{grid-template-columns:auto minmax(0,2fr) minmax(90px,1fr);align-items:end;gap:12px}
+.habitat .photo,.habitat .elem{width:44px;height:44px;min-width:44px}
+.quickPick{gap:9px}.quickPick .originalSprite{width:34px;flex:none;border-radius:7px}
+.quickPick .originalSprite+span{font-size:14px;text-align:left}
+.atlasToggles .inline{column-gap:20px}
+.sptFilters{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.sptFilters .btn{border-radius:100px;min-height:32px;padding:6px 12px;font-size:12px}
+.sptFilters .btn[aria-pressed=true]{background:#eaf1ff;color:#1746ad;border-color:#9dbaf5}
+.atlasRow>.itemTitle{min-width:0}.atlasRow .itemTitle small{display:block;line-height:1.55}
+.atlasRow:has(.landscape){min-height:86px}.photoMark{font-size:11px;color:#3966a2;font-weight:600;margin-right:6px}
+@media(max-width:780px){
+ .dialogbody .photo.largePhoto{width:74px;height:74px}
+ .photo.largePhoto{width:60px;height:60px;padding:2px}
+ .photo.landscape{width:86px}
+ .atlasToggles .inline{column-gap:14px;row-gap:2px}
+ .table .photo,.baseRow .itemTitle>.photo{width:44px;height:44px}
+ .entry .photo.mapPhoto{width:64px}
+}
+@media(max-width:580px){
+ .dexCards .itemTitle{flex-direction:column;align-items:flex-start;gap:8px}
+ .dexCards .itemTitle>.photo{width:100%;height:84px;justify-items:center;padding:2px;background:#fff}
+ .dexCards .itemTitle>.photo .originalSprite{width:76px;height:76px}
+ .photoMeta{padding:13px 16px;align-items:flex-start;flex-wrap:wrap;gap:8px}
+ #lightbox .dialoghead{padding:12px 16px}#lightbox .dialoghead .iconbtn{flex:none}
+ .photoNav .iconbtn{width:42px;height:42px}
+ .photoNav{justify-content:space-between;width:100%}
+ .photo.landscape{width:84px}
+ .photo.square{width:46px;height:46px}
+ .photo.square.largePhoto{width:62px;height:62px}
+ .petline .photo.square{width:40px;height:40px}
+ .habitat{gap:8px;grid-template-columns:42px minmax(0,1fr) 72px}
+ .habitat .photo.square,.habitat .elem{width:42px;height:42px;min-width:42px}
+ .entry .pictureLine{gap:8px}.entry .photo.mapPhoto{width:58px}
+ .atlasToggles .switch{font-size:12px}
+ .table .photo.square,.baseRow .itemTitle>.photo.square{width:42px;height:42px}
+ .baseRow .itemTitle{gap:8px}
+ .baseRow:has(.inline){flex-wrap:wrap}
+ .baseRow>.inline{margin-left:auto}
+ .compareLine,.photoCaption{gap:9px}
+}
+@media(max-width:365px){
+ .entry:has(.mapPhoto){flex-wrap:wrap}.entry .pictureLine{min-width:160px}
+ .table .photo.square{width:35px;height:35px}
+ .table .itemTitle{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.photo{transition:none}}
+#results{scroll-margin-top:86px}
+.jumpPage select{width:auto;min-width:105px;min-height:35px;height:35px;padding:5px 24px 5px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.smallForm{display:grid;justify-items:center;gap:6px;align-self:center}
+.smallForm .photo.square{width:50px;height:50px}.smallForm .btn{flex-wrap:wrap}
+.evolveStrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.evolveStrip>.ic{color:#667990}
+.browseOptions{padding:12px 0;gap:10px;border-bottom:1px solid var(--edge)}
+.browseOptions .inline{gap:8px 21px}.browseOptions .switch{font-size:13px;min-height:27px}
+.pictureWall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(166px,100%),1fr));gap:12px}
+.showcase{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+.showcase:focus-within,.showcase:hover{border-color:#86adf3}
+.itemArt{background:#f4f7fb;display:grid;place-items:center;min-height:110px}
+.itemArt .photo.square{width:100%;height:112px;padding:8px;border:0;background:transparent;box-shadow:none;border-radius:0}
+.itemArt .photo.square:focus-visible{outline-offset:-4px}
+.itemArt .photo.square .originalSprite{width:86px;height:86px;border-radius:14px;box-shadow:0 3px 8px #18284013}
+.itemArt .photo:hover{background:#eaf2ff}
+.showcaseText{flex:1;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere;padding:12px 11px 8px}
+.showcaseText strong{font-size:14px;line-height:1.5}
+.showcase .split{margin:0 11px 11px;gap:5px}
+.showcase .btn{font-size:12px;padding:7px 9px;min-height:32px}
+.showcase small{font-size:12px}.showcase .inBag{color:#0b7060}
+.unavailablePhoto{display:grid;justify-items:center;gap:6px;font-size:12px;color:#64748b}
+.unavailablePhoto .ic{width:30px;height:30px;opacity:.7}
+@media(max-width:580px){
+ #results{scroll-margin-top:72px}
+ .wornGrid{grid-template-columns:1fr;gap:7px}
+ .wornSlot:not(.on){display:none}
+ .wornGrid:not(:has(.on))::before{content:"目前没有穿戴装扮";color:#536b88;font-size:13px}
+ .wornSlot.on{min-height:0;display:grid;grid-template-columns:50px 1fr auto;grid-template-rows:auto auto;gap:3px 10px;align-items:center;padding:9px 10px}
+ .wornSlot.on>.photo,.wornSlot.on>.tile{grid-area:1/1/3/2;margin:0}
+ .wornSlot.on>small{grid-area:1/2;align-self:end}
+ .wornSlot.on>strong{grid-area:2/2;align-self:start}
+ .wornSlot.on>.btn{grid-area:1/3/3/4;margin:0}
+ .pictureWall{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .showcase .split{margin:0 9px 9px}
+ .showcase .btn{min-height:36px;padding:7px 8px}
+ .showcaseText{padding:10px 9px 7px}
+ .browseOptions .inline{gap:6px 12px}.browseOptions .switch{font-size:12px}
+ .browseOptions>small{display:none}
+ .pages{gap:7px}.pages .btn{padding:8px}.jumpPage select{min-width:86px;height:39px;padding:6px 13px 6px 8px}
+ .smallForm .photo.square{width:40px;height:40px}
+}
+@media(max-width:375px){
+ .showcase .btn{width:100%}
+ .showcase .split small{width:100%}
+ .evolveStrip .itemTitle{gap:6px}
+ .evolveStrip{gap:6px}
+}

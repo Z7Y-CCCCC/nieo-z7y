@@ -1,0 +1,19 @@
+z7y 1.0.0 | 2026-12-13 | Windows x64 + WSL 2 Ubuntu
+
+[ok] clean extracted runtime and 41,248 client files
+[ok] 41,248 relative paths + file digests equal the provided game
+[ok] isolated clean backend-only backend + resources, display: False
+[ok] isolated clean client backend + resources, display: True
+[ok] scratch installation removed; no player lab opened
+
+[ok] offline guide: all 16 pictures and 6 sections; desktop / 390 / 340; no remote fetch
+[ok] z7y.cmd --check-start: local status, active lock, first-use controls
+[ok] launcher verify: 1,952 program entries and 8 engine + 42 client parts verified
+[ok] local full ZIP: 2,003 entries, CRC verified, part SHA-256 verified
+dd83bea3f09cb3fb2b11222d2234987b471c09448d9547452ce424a53ecafba5  z7y-1.0.0-完整备份.zip
+
+[ok] local full ZIP independently extracted by .NET; all 2,003 files matched and launcher self-check passed
+[ok] private GitHub release: all 53 assets, 3,322,587,063 bytes, SHA-256 matches
+[ok] real z7y-restore.cmd downloaded from GitHub to a fresh folder; 50 downloaded, 0 reused
+[ok] recovered 2,003 files validated, including UTF-8 file names; launcher self-check passed
+[ok] invalid ZIP and incomplete existing install rejected, no pre-existing file overwritten

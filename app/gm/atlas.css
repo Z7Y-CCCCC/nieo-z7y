@@ -1,0 +1,54 @@
+.atlasStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.atlasStats button{background:#fff;display:flex;text-align:left;align-items:center;gap:14px;border:1px solid var(--edge);border-radius:14px;padding:18px;color:#506682;font-size:13px;min-height:84px;white-space:normal}
+.atlasStats strong{display:block;font-size:23px;margin-top:3px;color:#192e49;line-height:1.2;font-weight:650;font-variant-numeric:tabular-nums}
+.atlasStats button[aria-pressed=true],.atlasStats button:hover{background:#f0f6ff;border-color:#7ca7f5}
+.atlasStats button:nth-child(2) .tile{color:#ab6210;background:#fff0d1}
+.atlasStats button:nth-child(3) .tile{color:#147761;background:#dff6ec}
+.atlasStats button:nth-child(4) .tile{color:#6645b3;background:#f0e9ff}
+.atlasFilters .search{flex:1 1 235px}
+.atlasFilters select{max-width:220px}
+.atlasToggles{gap:10px;margin-top:14px;padding-bottom:15px;border-bottom:1px solid var(--edge)}
+.atlasToggles .switch{font-size:13px;min-height:32px}.atlasToggles .switch input{flex-shrink:0}
+.atlasBox .results{gap:8px;line-height:1.6}.atlasBox .results small{font-size:12px;max-width:85%;color:#556881}
+.atlasRow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:79px;padding:14px 0;border-bottom:1px solid #e8eef5}
+.atlasRow h3{font-size:15px;line-height:1.5;margin-bottom:4px;overflow-wrap:anywhere}
+.atlasRow small{font-size:12px;line-height:1.5;color:#536b88}.atlasOps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.atlasOps .tag{margin-right:8px}.atlasOps .tag.warn,.tag.warn{background:#fff1d8;color:#7c4908}
+.paths{min-width:0;max-width:100%;line-height:1.6;font-size:13px;color:#516883}
+.paths summary{cursor:pointer;font-weight:600;padding:9px 0;color:#234a7b}
+.paths code{display:block;padding:9px 11px;border-bottom:1px solid #e4edf6;background:#f6f9fd;font-size:12px;word-break:break-all;white-space:normal}
+.dialogbody,.atlasBox,.atlasBox .itemTitle>div{min-width:0}
+.dialogbody{grid-template-columns:minmax(0,1fr)}
+.habitat{display:grid;grid-template-columns:minmax(0,2fr) minmax(86px,1fr);gap:14px}.habitat .field{min-width:0}.habitat select{max-width:100%}
+#rail{overflow-y:auto}#nav{flex-shrink:0}
+.dexCount{gap:12px}.dexCount select{width:auto;max-width:220px}.dexCount .switch{font-size:13px}
+.dexStatus{min-height:24px;margin-top:8px}.dexStatus .tag{font-size:11px;padding:3px 7px}.dexOps{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.baseStats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.baseStats>div{display:grid;gap:5px;background:#f1f5fb;color:#213e60;border-radius:9px;padding:10px 6px;text-align:center}
+.baseStats strong{font-variant-numeric:tabular-nums;font-size:16px}.baseStats small{font-size:12px}
+.learnList{border:1px solid var(--edge);border-radius:10px;max-height:245px;overflow:auto}
+.learnRow{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px;border-bottom:1px solid var(--edge)}
+.learnRow:last-child{border:0}.learnRow small{font-size:12px;display:block;line-height:1.55}.learnRow .unconfirmed{color:#975018}
+@media(max-width:580px){.baseStats{grid-template-columns:repeat(3,minmax(0,1fr))}.learnRow{grid-template-columns:40px minmax(0,1fr);padding:10px}.learnRow>small{grid-column:2}.dexOps{gap:5px}.dexOps .btn{padding:7px 5px}.dexCount select{max-width:163px}}
+@media(max-width:1080px){.atlasStats{gap:10px}.atlasStats button{padding:15px;gap:10px}.atlasFilters select{max-width:193px}}
+@media(max-width:765px){.atlasStats{grid-template-columns:repeat(2,minmax(0,1fr))}.atlasStats button{padding:12px;min-height:72px}.atlasStats strong{font-size:20px}
+.atlasFilters .search{flex-basis:100%}.atlasFilters select{flex:1;min-width:0;max-width:100%}
+.atlasBox .results small{max-width:100%}.atlasRow{align-items:flex-start;flex-direction:column;gap:10px}.atlasOps{width:100%;gap:7px}.atlasOps .tag{margin-right:auto}.atlasOps .btn{padding:8px 12px}
+.atlasToggles .switch{padding:0;flex-grow:0}.atlasToggles .btn{font-size:12px}.atlasFilters select{font-size:13px}.atlasBox .results{margin-bottom:0}
+.atlasBox{padding:14px}.habitat{gap:10px}}
+@media(max-width:365px){.atlasStats button{gap:7px;padding:10px;font-size:12px}.atlasStats .tile{width:30px;height:30px}.atlasToggles{gap:6px}.atlasToggles .switch{font-size:12px}.atlasToggles .smallbtn{padding:7px}}
+.baseLayout,.baseList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+.roomDrawing{display:block;width:100%;height:auto;margin-top:13px;user-select:none}
+.roomDrawing text{font-size:24px;font-weight:700;fill:#123665;text-anchor:middle}
+.decorPin{fill:white;stroke:#668fbd;stroke-width:3}
+#roomPicker svg{margin:0;cursor:crosshair;touch-action:manipulation}
+.baseSearch{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:12px}
+.baseRow{border-bottom:1px solid #e3eaf4;padding:14px 2px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;overflow-wrap:anywhere}
+.baseRow .btn,.baseRow .inline{flex-shrink:0}.baseRow small{display:block;margin-top:4px}
+.baseRow .tag{min-width:25px;text-align:center}.baseRow .itemTitle{min-width:0}
+.decorRows{max-height:235px;overflow:auto;padding-right:6px}.wornGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px}
+.wornSlot{padding:12px;min-height:115px;background:#f4f7fc;display:flex;align-items:flex-start;flex-direction:column;gap:6px;border-radius:10px;overflow-wrap:anywhere}
+.wornSlot.on{background:#edf5ff;box-shadow:inset 0 0 0 1px #cadffc}.wornSlot strong{font-size:14px}.wornSlot button{margin-top:auto}
+@media(max-width:1010px){.baseLayout,.baseList{grid-template-columns:1fr;gap:0}.baseLayout{gap:18px}.baseLayout .roomDrawing{margin:12px auto 0;max-width:520px}}
+@media(max-width:580px){.baseSearch{grid-template-columns:minmax(0,1fr);gap:8px}.baseRow .inline{gap:5px}.baseRow .btn{padding:7px}.baseRow strong{font-size:14px}.baseRow small{font-size:11px}.wornGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.honorGroups{padding:10px 0 16px;gap:8px}.honorGroups strong{font-size:13px;margin-right:4px}

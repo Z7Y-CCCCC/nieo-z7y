@@ -7,3 +7,7 @@
 *.jpg binary
 *.json text eol=lf
 *.xml text eol=lf
+# These files are hashed byte-for-byte by the installer or SHA256SUMS.txt.
+# Do not convert line endings, including for GitHub source archives.
+/manifests/*.json -text !eol
+/z7y-restore.cmd -text !eol

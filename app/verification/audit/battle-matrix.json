@@ -1,0 +1,26 @@
+{
+  "errors": [],
+  "noNativeEnemyMoves": [],
+  "missingMoves": [],
+  "stats": {
+    "species1": {
+      "fail": 0,
+      "pass": 1248
+    },
+    "species100": {
+      "fail": 0,
+      "pass": 1248
+    },
+    "species50": {
+      "fail": 0,
+      "pass": 1248
+    },
+    "skill": {
+      "fail": 0,
+      "pass": 5603
+    }
+  },
+  "failures": [],
+  "archive": "NieoWin2.1.0_R1795949114",
+  "client": false
+}

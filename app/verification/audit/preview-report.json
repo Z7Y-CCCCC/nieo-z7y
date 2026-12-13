@@ -1,0 +1,62 @@
+{
+  "build": "NieoWin2.1.0_R1795949114",
+  "files": 330,
+  "bytes": 32663626,
+  "pets": 1248,
+  "species": 1248,
+  "distinctPetImages": 1248,
+  "items": 2892,
+  "itemRecords": 4303,
+  "dress": 1471,
+  "dressRecords": 1571,
+  "vipDressWithoutPicture": 100,
+  "furniture": 327,
+  "furnitureRecords": 358,
+  "originalFurnitureLabels": 327,
+  "vipFurnitureWithoutPicture": 31,
+  "originalBossProfiles": 43,
+  "gradedScreens": 3,
+  "galaxyOverviews": 5,
+  "profilesBySection": {
+    "帕诺星系": 12,
+    "卡兰星系": 8,
+    "罗格星系": 6,
+    "裂空星系": 3,
+    "特殊挑战": 14
+  },
+  "loadingPosters": 2,
+  "awards": 47,
+  "originalScreens": 149,
+  "entries": 161,
+  "allEntries": 389,
+  "breakdown": {
+    "实测画面": 40,
+    "精灵形象": 28,
+    "无图": 228,
+    "相关物品": 1,
+    "原版加载海报": 2,
+    "原版首领资料": 43,
+    "手册图标及原页": 47
+  },
+  "scenesByGroup": {
+    "主题活动": 3,
+    "首领与对战": 13,
+    "SPT 头像": 43,
+    "剧情任务": 1,
+    "小游戏": 2,
+    "精灵养成": 4,
+    "社交与家园": 5,
+    "NoNo": 1,
+    "装备与经济": 1,
+    "探索与地图": 12,
+    "荣誉手册": 47
+  },
+  "imageCountBySource": {
+    "道具背包": 662,
+    "基地布置": 327,
+    "装扮背包": 1900,
+    "荣誉手册": 47,
+    "精灵仓库": 1248
+  },
+  "matchedCapturePixels": 4137
+}

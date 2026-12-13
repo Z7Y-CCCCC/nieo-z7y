@@ -1,0 +1,28 @@
+[ok] storage: 500 slots, full-bank catch and deposit guards, no capsule lost, legacy withdrawal
+[ok] archive: roster, loading, attacks, reward, heal, catch, storage, switch, escape, level, duplicate guards
+[audit] loaded 214 distinct game handlers
+[audit] PASS VS exchange view reads local honor balance only; no exchange or opponent synthesized
+[audit] PASS shop buy, insufficient balance, half-price sale, batch, bag and item consumption
+[audit] PASS inventory pagination: both wardrobe ranges and pet items sorted by numeric ID across reload
+[audit] PASS clothing on/off, retained across JSON round-trip, duplicate purchase declined
+[audit] PASS mechanical room battery and water games: both free three-piece claims, duplicate guard, mixed outfit, reload
+[audit] PASS local room furniture buy/sell, balance and stock limits
+[audit] PASS room layout persists, inventory totals exclude NoNo, retrieve keeps metadata, invalid layouts rejected atomically
+[audit] PASS base exit delegates to map entry using a known destination and restores travel state
+[audit] PASS accept, progress slots 0/4 across JSON round-trip, completion, one-time beginner payout
+[audit] PASS UTC+8 daily award paid once, experience pool transfer, level-up, insufficient pool
+[audit] PASS single cure replenishes HP/PP and owned species appears in the collection
+[audit] PASS empty mailbox contract and local-only friend/blacklist state (not live social)
+[audit] PASS NoNo local rename and details
+[audit] PASS LIMITATION CONFIRMED: evolution, hatch, fusion, mini-game, arena, team PK and exchange replies do not award pets, coins or a battle here
+[audit] PASS GM opponent scoped to map 10, XP and coin multipliers, post-fight recovery, optional capsule cost
+[audit] PASS 336: labelled mushroom, Rey and Hamo projections, independent level, unknown stations, map isolation, escape without rewards
+[audit] PASS 17 and 22: original field challenges, level bounds, roster, escape and slot isolation
+[audit] PASS three persisted grassland slots, correct order, independent practice target and bad-config fallback
+[audit] PASS move learning: level, ownership, PP, duplicates, four-slot limit, no HP loss or revival on legacy level-up
+[audit] PASS lead, move/PP guards, healing without waste, switching, escape, no change to permanent lead
+[audit] PASS actual effects: compound stages and bounds, paralysis, burn, fatigue, multi-hit, hold at 1, equal HP, counter, punishment, drain and recoil
+[audit] PASS AI fallback with remaining PP, exhausted moves, fatigue, status KO, first/second recoil KO
+[audit] PASS two 98-byte actions, final HP for both sides and distinct empty player action after enemy KO
+[audit] PASS KO: no premature payout, only live party can join, no item cost while choosing, next lead, last KO, single reward
+[audit] COMPLETE 24 groups, 193 handler invocations, 121 save callbacks

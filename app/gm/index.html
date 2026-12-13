@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/atlas.css">
+<link rel="stylesheet" href="/previews.css">
+<title>尼尔号 · z7y 版本 · GM</title>
+<script src="/previews.js" defer></script>
+<script src="/atlas.js" defer></script>
+<script src="/collection.js" defer></script>
+<script src="/base.js" defer></script>
+<script src="/ui.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主区域</a>
+<div id="app">
+<aside id="rail">
+  <div class="brand">
+  <svg class="insignia" viewBox="0 0 48 48" aria-hidden="true">
+   <defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#75f2da"/><stop offset="1" stop-color="#338aff"/></linearGradient></defs>
+   <path fill="url(#a)" d="M24 2 44 13v22L24 46 4 35V13z"/>
+   <path d="m9 30 17-19 11 19-12-6-7 8z" fill="#102039"/>
+   <path d="m12 32 13-5 11 6-12 4z" fill="white"/>
+  </svg><span>z7y 版本 <b>GM</b></span></div>
+  <nav aria-label="管理栏目" id="nav"></nav>
+  <div class="railfoot"><button id="exit" class="navlink">退出后台</button></div>
+</aside>
+<section id="workspace">
+  <header id="bar">
+   <div class="barleft"><button id="menu" class="iconbtn" aria-label="切换菜单" aria-expanded="false"></button>
+   <div class="rolebox" id="rolebox">正在读取角色…</div></div>
+   <div class="tools">
+    <span class="state" id="status">连接中</span>
+    <button class="iconbtn" id="refresh" aria-label="刷新存档" title="刷新存档"></button>
+    <button class="btn primary" id="review" disabled>保存修改</button>
+   </div>
+  </header>
+  <main id="main" tabindex="-1"><section class="empty"><h2>正在读取本机存档…</h2><p>请保留启动窗口。</p></section></main>
+</section>
+</div>
+<button id="shade" aria-label="关闭菜单" hidden></button>
+<dialog id="dialog" aria-labelledby="modal-title"></dialog>
+<div id="busy" role="status" hidden>正在处理…</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请在本机启用 JavaScript，然后从 GM 启动器重新打开。</noscript>
+</body>
+</html>
