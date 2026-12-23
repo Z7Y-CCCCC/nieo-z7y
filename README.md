@@ -1,46 +1,92 @@
-# 赛尔号 1 · 尼尔号 z7y 版本
+<div align="center">
 
-**Windows x64 · 单人冒险与双人房间 · v1.1.0**　|　[从私有发行版恢复](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/tag/v1.1.0)　·　[版本总结](z7y版本总结.md)　·　[内容目录](app/verification/audit/content-catalog.csv)
+**English** · [简体中文](./README.zh-CN.md) · [Русский](./README.ru.md) · [日本語](./README.ja.md)
 
-已经有完整文件夹或本地完整 ZIP？把 ZIP **全部解压**，双击 `z7y.cmd`，点「开始游戏」。登录服务、游戏服务和资源服务会随客户端一起启停。无需单独启动服务器，也不要直接运行原版程序。
+<img src="./guide/z7y-launcher.png" alt="Nieo z7y Launcher" width="840" />
 
-如果启动器显示就绪后放了一会儿，点游戏却又要等很久，可用 [Windows 快速入口](tools/windows-launch/README.md)。它只在已就绪时短暂保持 Ubuntu 运行，不改 v1.1.0 包内文件，也不需要重新下载游戏。第一次唤醒仍需等待。
+# Nieo z7y (Seer 1 Nostalgia Edition)
 
-![z7y 启动器：开始游戏、好友联机、GM 工作台、备份与恢复、游玩指南](guide/z7y-launcher.png)
+**Windows x64 local nostalgia client, offline server, 2-player friend rooms & illustrated GM workbench**
 
-## 先和朋友碰面
+[![Version](https://img.shields.io/badge/Version-v1.1.0-2563eb)](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/tag/v1.1.0)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%2B%20WSL%202-0ea5e9)](#requirements--saves)
+[![Sprites](https://img.shields.io/badge/GM%20Dex-1%2C248%20Sprites-10b981)](#playable-scope)
+[![QA Suite](https://img.shields.io/badge/Release%20QA-13%2F13%20Passed-22c55e)](./app/verification/audit/release-suite.json)
 
-两边各自使用 1.1.0 完整包，点「好友联机」，进入飞船（地图 1）。切回自动打开的房间页，或在游戏中按 **F6** 打开它。房主创建、私发房间码，朋友粘贴加入。不要关闭最初连接的标签页。进同一张公共地图就能互相看到、移动、发中文消息和邀请首发精灵 1 对 1 切磋。切磋不写入角色档，也不发奖励。
+[Restore v1.1.0](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/tag/v1.1.0) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [2-player rooms](#play-with-a-friend) · [Playable scope](#playable-scope) · [Version summary](./z7y版本总结.md)
 
-房间码使用 PeerJS 配对和 WebRTC 传输，配对服务不可用时可试「互发邀请」。网络无法直连时可选自己的 TURN 中继或[自建 HTTPS 房间服](app/friends/房间服说明.txt)。[房间码](app/verification/audit/native-short.json)、[互发邀请](app/verification/audit/native-manual.json)和[自建服](app/verification/audit/native-server.json)均通过同机双原版客户端测试，不是两地公网实测。好友不需要你的 GitHub 登录信息或存档。
+</div>
 
-## 从 GitHub 找回整套程序
+---
 
-1. 在 Windows x64 上安装并登录 GitHub CLI（`gh auth login`），使用能看到本私有仓库的账号。
-2. 从 [v1.1.0 发行页](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/tag/v1.1.0) 把 **[z7y-restore.cmd](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/download/v1.1.0/z7y-restore.cmd)** 下载到一个空文件夹。双击它，等待“恢复完成”。约 3.32 GB。网络中断可在同一文件夹重试，已核实的分卷会跳过。
-3. 双击 `z7y-recovered\z7y\z7y.cmd`。首次使用点「准备并启动」，按提示等待；若环境已就绪，直接点「开始游戏」。解压后的 `开始使用.html` 可离线阅读。
-4. 首次游玩先创建本机角色并正常退出。打开「GM 工作台」看图找精灵或装备，先加入草稿，再点「备份并保存」。游戏运行时只读。找回以前的本机进度，请用启动器里的「备份与恢复」。
+## Introduction
 
-**不要只下载 Source code 或 z7y-Windows-x64.zip。** 源码不含二进制运行时和原客户端；小 ZIP 只是主程序。恢复脚本会自动补齐 42 个客户端分卷和 8 个运行环境分卷，并校验 SHA-256。[附件校验清单](SHA256SUMS.txt)
+**Nieo z7y** packages the original `NieoWin2.1.0_R1795949114` desktop client together with a locally adapted offline server (based on the [ReSeer](https://github.com/hex3f/Reseer/tree/29bf4ac9db970cec3e98cd1a64f233600c1ad162/luvit_version) snapshot), a unified Windows launcher (`z7y.cmd`), two-player friend rooms, and an illustrated GM workbench. Login, game, and asset services start and stop automatically alongside the client.
 
-## 运行条件与存档
+- **Unified launcher (`z7y.cmd`)** — One-click *Start Game*, *Friend Room*, *GM Workbench*, *Backup & Restore*, and *Play Guide*. If the launcher sits idle and feels slow on re-entry, use the optional [Windows quick-launch keep-warm helper](./tools/windows-launch/README.md) (keeps ready Ubuntu warm briefly without modifying v1.1.0 package files).
+- **2-player friend rooms (`F6`)** — Connect via PeerJS short room code, manual invitation exchange, custom TURN relay, or a [self-hosted HTTPS room server](./app/friends/房间服说明.txt). See each other on public maps, walk around, chat in Chinese, and challenge each other to 1v1 lead-sprite spars (non-persistent, no rewards written to saves).
+- **Illustrated GM workbench** — Browse **1,248 original sprite artworks**, outfits, base furniture, events, bosses, quests, battle settings, and save backups. Queue edits into a draft and click *Backup & Save* (read-only while the game is running).
+- **Verified audit trail** — Includes 13/13 automated release QA batches ([`release-suite.json`](./app/verification/audit/release-suite.json)), [content catalog](./app/verification/audit/content-catalog.csv), and interactive offline checker (`功能检查.html`) covering 389 indexed entries.
 
-- 需要 Windows x64、已启用的 WSL 2，以及已初始化且名为 `Ubuntu` 的 x86-64 发行版（含 Python 3.10+ 及常用 Linux 工具）。建议为游戏文件和首装预留至少 12 GB，Ubuntu 可用空间不少于 7 GB。
-- 启动器优先使用已安装的 Windows Python 3.11–3.13（含 Tk），也带有备用解释器。若系统不允许备用解释器调用 WSL，请使用已安装的 Python。启动器窗口打不开时可试 `备用入口.cmd`。
-- **程序备份不等于进度备份。** 发行包和 Git 都不含私人存档、玩家账号、口令、日志或个人备份。请保留原 Windows 用户下的本机加密备份和原 Ubuntu。换电脑不会自动迁移角色，不要为排错重置有进度的 Ubuntu。
+> [!IMPORTANT]
+> **Personal nostalgia backup—not a complete replica of the legacy live servers.** Legacy ranked matchmaking, full historical story arcs, limited-time events, exclusive first-clear rewards, and certain skill effects are not restored. **Program backups do not contain personal saves**—neither Git nor release packages hold user accounts, passwords, or saves. Keep your local encrypted Windows backup and original Ubuntu instance.
 
-## 这一版能玩什么
+## Screenshots
 
-已实测进图、捕捉、换宠、倒下接力、培养、仓库存取和基地布置。机械室潜水装和喷水套装均已在原游戏领取。模拟室三处投影、[钢牙鲨](app/verification/audit/field-22.json)与[里奥斯](app/verification/audit/field-17.json)都已实测胜利、结算和回图；在「功能检查 → 实测首领」可看图找入口。GM 内有 1,248 种精灵的原图，另有装扮、家具、活动预览以及任务、首领、战斗和备份管理。
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./guide/gm-picture-dex.png" alt="Illustrated GM Sprite Dex" width="100%" /><br />
+      <sub>GM Workbench: 1,248 illustrated sprites, outfits & warehouse tools</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./guide/room-lobby.png" alt="Two-player friend room lobby" width="100%" /><br />
+      <sub>Friend Room (F6): Room code, manual invite, or self-hosted HTTPS server</sub>
+    </td>
+  </tr>
+</table>
 
-**并非旧服的完整复刻。** 旧服竞技匹配、全部旧剧情和历史限时活动、专属首胜奖励及部分技能效果未恢复。目录里有图片或资源不代表对应活动能参加。恢复后双击「功能检查.html」，可按玩法、证据等级和图片筛选 389 条内容。详见[版本总结与实测边界](z7y版本总结.md)、[任务检查](app/verification/audit/story-check.csv)、[地图联机检查](app/verification/audit/world-routes.csv)及[小游戏清单](app/verification/audit/z7y-minigames.csv)。
+## Quick start
 
-## 来源与目录
+### Already have the full local ZIP?
 
-使用者提供的原客户端 `NieoWin2.1.0_R1795949114` 保持原文件；离线服务端基于 [ReSeer 源码快照](https://github.com/hex3f/Reseer/tree/29bf4ac9db970cec3e98cd1a64f233600c1ad162/luvit_version) 做本地适配。仅作个人本地怀旧与私有备份，不公开分发。
+Extract **all** files from the ZIP archive, double-click **`z7y.cmd`**, and click **Start Game**. Do not start servers manually or run the raw client executable directly.
 
-- `app/backend`：本地游戏逻辑；`app/gm`：图文工作台与图片清单；`app/native-check`：本机游戏窗口和存档工具。
-- `app/friends`：房间页、配对和可选房间服务。独立房间服附件只含两个 Python 文件、启动命令和说明，不含客户端和存档。
-- `app/packaging`：启动器、恢复与构建脚本；`manifests`：客户端和运行时的分卷清单。
-- `app/verification/audit`：可复查的[整包记录](app/verification/audit/release-check.txt)、[后端回归](app/verification/audit/archive-regression.txt)、[图片覆盖率](app/verification/audit/preview-report.json)及内容表。
-- [发行包自动复查](tools/release-qa/README.md)：本版 13 组批测全部通过，包括模拟延迟、聊天和选招响应丢失后的重试。[结构化结果](app/verification/audit/release-suite.json)
+### Restore the complete v1.1.0 package from GitHub
+
+1. Install and sign in to GitHub CLI (`gh auth login`) on Windows x64 using an account with access to this repository.
+2. Download **[`z7y-restore.cmd`](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/download/v1.1.0/z7y-restore.cmd)** from the [v1.1.0 release page](https://github.com/Z7Y-CCCCC/nieo-z7y/releases/tag/v1.1.0) into an empty folder and double-click it (~3.32 GB total; interrupted downloads can safely resume and skip verified volumes).
+3. Double-click `z7y-recovered\z7y\z7y.cmd`. On first launch click **Prepare & Start**; once ready, click **Start Game**. You can also open `开始使用.html` offline.
+4. Create a local character and exit cleanly once before using **GM Workbench** (*add to draft → Backup & Save*). Use **Backup & Restore** in the launcher to restore prior local progress.
+
+> [!NOTE]
+> **Do not download only Source code or `z7y-Windows-x64.zip`.** Source archives exclude the binary runtime and original client. `z7y-restore.cmd` automatically assembles all 42 client volumes + 8 runtime volumes and verifies every SHA-256 hash against [`SHA256SUMS.txt`](./SHA256SUMS.txt).
+
+## Play with a friend
+
+1. Both players run the full v1.1.0 package, click **Friend Room**, and enter the spaceship (Map 1).
+2. Switch back to the room page (or press **`F6`** in-game). The host creates a room and sends the room code privately; the friend pastes it to join (keep the initial browser tab open).
+3. Enter the same public map to see each other move, send Chinese chat messages, and start 1v1 lead-sprite spars. Friends never need your GitHub credentials or save files.
+4. Verified locally with dual native clients across [short code](./app/verification/audit/native-short.json), [manual invite](./app/verification/audit/native-manual.json), and [self-hosted server](./app/verification/audit/native-server.json).
+
+## Requirements & saves
+
+- **OS & WSL**: Windows x64 with **WSL 2** enabled and an initialized x86-64 **`Ubuntu`** distro (Python 3.10+ and standard Linux utilities). Reserve at least **12 GB** on Windows and **7 GB** free inside Ubuntu.
+- **Python**: Launcher prefers installed Windows Python 3.11–3.13 (with Tk) and includes a fallback interpreter. If the launcher window fails to open, try `备用入口.cmd`.
+- **Save safety**: Moving PCs does not migrate saves automatically; never reset an Ubuntu distro containing progress during troubleshooting.
+
+## Playable scope
+
+Verified end-to-end: map travel, sprite capture, team swaps, faint relay, training, storage, base decoration, diving/water suits in the Mechanical Room, all 3 Simulator projections, plus [Steel-Tooth Shark](./app/verification/audit/field-22.json) and [Lios](./app/verification/audit/field-17.json) boss victories. See [`z7y版本总结.md`](./z7y版本总结.md), [`story-check.csv`](./app/verification/audit/story-check.csv), [`world-routes.csv`](./app/verification/audit/world-routes.csv), and [`z7y-minigames.csv`](./app/verification/audit/z7y-minigames.csv).
+
+## Repository structure
+
+| Path | Description |
+| --- | --- |
+| `app/backend` | Local offline game server logic |
+| `app/gm` | Illustrated GM workbench & sprite/item catalogs |
+| `app/native-check` | Native client window automation & save tools |
+| `app/friends` | Friend room web UI, WebRTC/PeerJS pairing & optional Python room server |
+| `app/packaging` · `manifests` | Launcher, SHA-256 restore script & split volume manifests |
+| `app/verification/audit` | [Release check](./app/verification/audit/release-check.txt), [archive regression](./app/verification/audit/archive-regression.txt), [preview coverage](./app/verification/audit/preview-report.json), [QA suite](./app/verification/audit/release-suite.json) |
+| `tools/release-qa` · `tools/windows-launch` | [Release QA runner](./tools/release-qa/README.md) & [Windows quick-launch helper](./tools/windows-launch/README.md) |
